@@ -1,5 +1,5 @@
-from base import onto
-from schema import *
+from .base import onto
+from .schema import *
 
 
 def create_card(name, *categories, **attributes):

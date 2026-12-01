@@ -1,5 +1,5 @@
 from owlready2 import *
-from base import onto
+from .base import onto
 
 with onto:
 
