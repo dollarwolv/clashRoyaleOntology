@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "owlready2>=0.51",
+    "rdflib>=7.0.0",
 ]
 
 [project.scripts]
