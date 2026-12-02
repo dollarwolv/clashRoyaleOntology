@@ -1,0 +1,149 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix :     <http://example.org/clash.owl#> .
+
+@import g :- rdf{resource="https://raw.githubusercontent.com/dollarwolv/clashRoyaleOntology/refs/heads/main/owl/clash.ttl"} .
+
+% Automatic subclass inheritance (e.g., BigTankCard -> TankCard -> TroopCard -> Card)
+type(?X, ?C)     :- g(?X, rdf:type, ?C) .
+type(?X, ?Super) :- type(?X, ?Sub), g(?Sub, rdfs:subClassOf, ?Super) .
+
+% Core entities & properties
+deck(?D)                 :- type(?D, :Deck) .
+card(?C)                 :- type(?C, :Card) .
+contains_card(?D, ?C)    :- g(?D, :containsCard, ?C) .
+has_elixir_cost(?C, ?E)  :- g(?C, :hasElixirCost, ?E) .
+has_rarity(?C, ?R)       :- g(?C, :hasRarity, ?R) .
+
+type(?C, :AirDefenceCard)    :- type(?C, :TroopCard), type(?C, :AirTargetingCard) .
+type(?C, :GroundDefenceCard) :- type(?C, :TroopCard), type(?C, :GroundTargetingCard) .
+type(?C, :LegendaryCard)     :- card(?C), has_rarity(?C, "Legendary") .
+type(?C, :CycleCard)         :- card(?C), has_elixir_cost(?C, ?E), ?E <= 2 .
+
+deck_total_elixir(?D, #sum(?E, ?C)) :-
+    contains_card(?D, ?C), has_elixir_cost(?C, ?E) .
+
+deck_avg_elixir(?D, ?Total / 8.0) :-
+    deck_total_elixir(?D, ?Total) .
+
+% DECK CLASSIFICATIONS 
+deck_with_air_coverage(?D) :-
+    deck(?D),
+    contains_card(?D, ?C), type(?C, :AirTargetingCard) .
+
+% CQ1: BalancedDeck (WinCondition, AirDefence, GroundTargeting, TankAnswer, SwarmControl, DamagingSpell)
+balanced_deck(?D) :-
+    deck(?D),
+    contains_card(?D, ?R1), type(?R1, :WinConditionCard),
+    contains_card(?D, ?R2), type(?R2, :AirDefenceCard),
+    contains_card(?D, ?R3), type(?R3, :GroundTargetingCard),
+    contains_card(?D, ?R4), type(?R4, :TankAnswerCard),
+    contains_card(?D, ?R5), type(?R5, :SwarmControlCard),
+    contains_card(?D, ?R6), type(?R6, :DamagingSpellCard) .
+
+% CQ2: BeatdownDeck (BigTank AND WinCondition + at least 2 SupportTroops + DamagingSpell)
+beatdown_deck(?D) :-
+    deck(?D),
+    contains_card(?D, ?T),  type(?T, :BigTankCard), type(?T, :WinConditionCard),
+    contains_card(?D, ?S1), type(?S1, :SupportTroop),
+    contains_card(?D, ?S2), type(?S2, :SupportTroop), ?S1 != ?S2,
+    contains_card(?D, ?Sp), type(?Sp, :DamagingSpellCard) .
+
+% CQ3: F2PFriendlyDeck (at most 2 LegendaryCards via stratified negation)
+has_three_legendaries(?D) :-
+    contains_card(?D, ?L1), type(?L1, :LegendaryCard),
+    contains_card(?D, ?L2), type(?L2, :LegendaryCard),
+    contains_card(?D, ?L3), type(?L3, :LegendaryCard),
+    ?L1 != ?L2, ?L1 != ?L3, ?L2 != ?L3 .
+
+f2p_friendly_deck(?D) :-
+    deck(?D), ~has_three_legendaries(?D) .
+
+% CycleDeck: WinCondition + at least 3 CycleCards + avg elixir <= 3.5
+has_three_cycle_cards(?D) :-
+    contains_card(?D, ?C1), type(?C1, :CycleCard),
+    contains_card(?D, ?C2), type(?C2, :CycleCard),
+    contains_card(?D, ?C3), type(?C3, :CycleCard),
+    ?C1 != ?C2, ?C1 != ?C3, ?C2 != ?C3 .
+
+cycle_deck(?D) :-
+    deck(?D),
+    contains_card(?D, ?W), type(?W, :WinConditionCard),
+    has_three_cycle_cards(?D),
+    deck_avg_elixir(?D, ?Avg), ?Avg <= 3.5 .
+
+% SmallSpellBaitDeck: WinCondition + at least 3 SmallSpellBaitCards + SmallRemovalSpell
+has_three_small_bait(?D) :-
+    contains_card(?D, ?C1), type(?C1, :SmallSpellBaitCard),
+    contains_card(?D, ?C2), type(?C2, :SmallSpellBaitCard),
+    contains_card(?D, ?C3), type(?C3, :SmallSpellBaitCard),
+    ?C1 != ?C2, ?C1 != ?C3, ?C2 != ?C3 .
+
+small_spell_bait_deck(?D) :-
+    deck(?D),
+    contains_card(?D, ?W),  type(?W, :WinConditionCard),
+    has_three_small_bait(?D),
+    contains_card(?D, ?Sp), type(?Sp, :SmallRemovalSpellCard) .
+
+% MediumSpellBaitDeck: WinCondition + at least 3 MediumSpellBaitCards + DamagingSpell
+has_three_medium_bait(?D) :-
+    contains_card(?D, ?C1), type(?C1, :MediumSpellBaitCard),
+    contains_card(?D, ?C2), type(?C2, :MediumSpellBaitCard),
+    contains_card(?D, ?C3), type(?C3, :MediumSpellBaitCard),
+    ?C1 != ?C2, ?C1 != ?C3, ?C2 != ?C3 .
+
+medium_spell_bait_deck(?D) :-
+    deck(?D),
+    contains_card(?D, ?W),  type(?W, :WinConditionCard),
+    has_three_medium_bait(?D),
+    contains_card(?D, ?Sp), type(?Sp, :DamagingSpellCard) .
+
+% SiegeDeck: (SiegeBuilding AND WinCondition) + at least 2 SiegeSupportCards + DamagingSpell
+siege_deck(?D) :-
+    deck(?D),
+    contains_card(?D, ?B),  type(?B, :SiegeBuildingCard), type(?B, :WinConditionCard),
+    contains_card(?D, ?S1), type(?S1, :SiegeSupportCard),
+    contains_card(?D, ?S2), type(?S2, :SiegeSupportCard), ?S1 != ?S2,
+    contains_card(?D, ?Sp), type(?Sp, :DamagingSpellCard) .
+
+% CounterPushDeck: WinCondition + at least 2 CounterPushTroops + DamagingSpell
+counter_push_deck(?D) :-
+    deck(?D),
+    contains_card(?D, ?W),  type(?W, :WinConditionCard),
+    contains_card(?D, ?T1), type(?T1, :CounterPushTroop),
+    contains_card(?D, ?T2), type(?T2, :CounterPushTroop), ?T1 != ?T2,
+    contains_card(?D, ?Sp), type(?Sp, :DamagingSpellCard) .
+
+% MetaDeck: union of all 6 meta archetypes
+meta_deck(?D) :- cycle_deck(?D) .
+meta_deck(?D) :- beatdown_deck(?D) .
+meta_deck(?D) :- small_spell_bait_deck(?D) .
+meta_deck(?D) :- medium_spell_bait_deck(?D) .
+meta_deck(?D) :- siege_deck(?D) .
+meta_deck(?D) :- counter_push_deck(?D) .
+
+% CQ4: Beatdown AND Free-to-Play
+beatdown_f2p_deck(?D) :-
+    beatdown_deck(?D), f2p_friendly_deck(?D) .
+
+% CQ5: Card popularity in expensive decks (avg elixir >= 4.0)
+expensive_deck(?D) :-
+    deck_avg_elixir(?D, ?Avg), ?Avg >= 4.0 .
+
+card_popularity_in_expensive(?C, #count(?D)) :-
+    expensive_deck(?D), contains_card(?D, ?C) .
+
+% OUTPUTS
+@output deck_avg_elixir .
+@output deck_with_air_coverage .
+@output balanced_deck .
+@output f2p_friendly_deck .
+@output cycle_deck .
+@output beatdown_deck .
+@output small_spell_bait_deck .
+@output medium_spell_bait_deck .
+@output siege_deck .
+@output counter_push_deck .
+@output meta_deck .
+@output beatdown_f2p_deck .
+@output card_popularity_in_expensive .
