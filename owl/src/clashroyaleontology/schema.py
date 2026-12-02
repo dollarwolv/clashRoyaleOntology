@@ -17,9 +17,16 @@ with onto:
     class hasRarity(DataProperty, FunctionalProperty):
         domain = [Card]
         range = [str]
+        
+    #Every card has exactly one elixir cost and rarity check for inconsistencies
+    # Card.is_a.append(hasElixirCost.exactly(1, int))
+    # Card.is_a.append(hasRarity.exactly(1, str))
 
     class LegendaryCard(Card):
         equivalent_to = [Card & hasRarity.value("Legendary")]
+        
+    class NonLegendaryCard(Card):
+        equivalent_to = [Card & Not(LegendaryCard)]
 
     # Troop cards
     class TroopCard(Card):
@@ -65,6 +72,12 @@ with onto:
 
     # A card has one base type, so an air-targeting spell cannot count as a troop.
     AllDisjoint([TroopCard, SpellCard, BuildingCard])
+    
+    # Every card needs be to in at least one of the types
+    Card.equivalent_to.append(TroopCard | SpellCard | BuildingCard)
+    
+    # Cards cannot be decks
+    AllDisjoint([Card, Deck])
 
     # Targeting types
     class AirTargetingCard(Card):
@@ -104,11 +117,11 @@ with onto:
     class SupportTroop(TroopCard):
         pass
 
-    class AirDefenceCard(TroopCard, AirTargetingCard):
-        equivalent_to = [TroopCard & AirTargetingCard]
+    class AirDefenceCard(AirTargetingCard):
+        equivalent_to = [(TroopCard | BuildingCard) & AirTargetingCard]
 
-    class GroundDefenceCard(TroopCard, GroundTargetingCard):
-        equivalent_to = [TroopCard & GroundTargetingCard]
+    class GroundDefenceCard(GroundTargetingCard):
+        equivalent_to = [(TroopCard | BuildingCard) & GroundTargetingCard]
 
     class CounterPushTroop(TroopCard):
         pass
@@ -124,16 +137,24 @@ with onto:
     class containsCard(ObjectProperty):
         domain = [Deck]
         range = [Card]
+        
+    class appearsInDeck(ObjectProperty):
+        domain = [Card]
+        range = [Deck]
+        inverse_property = containsCard
 
     class hasAverageElixirCost(DataProperty, FunctionalProperty):
         domain = [Deck]
         range = [float]
 
     # Deck definitions
-    Deck.equivalent_to = [containsCard.exactly(8)]
+    Deck.equivalent_to = [containsCard.exactly(8, Card)]
 
     class F2PFriendlyDeck(Deck):
         equivalent_to = [Deck & containsCard.max(2, LegendaryCard)]
+        
+    class LegendaryFreeDeck(Deck):
+        equivalent_to = [Deck & containsCard.only(NonLegendaryCard)]
 
     class DeckWithAirCoverage(Deck):
         equivalent_to = [Deck & containsCard.some(AirTargetingCard)]
@@ -143,7 +164,7 @@ with onto:
             Deck
             & containsCard.some(WinConditionCard)
             & containsCard.some(AirDefenceCard)
-            & containsCard.some(GroundTargetingCard)
+            & containsCard.some(GroundDefenceCard)
             & containsCard.some(TankAnswerCard)
             & containsCard.some(SwarmControlCard)
             & containsCard.some(DamagingSpellCard)
@@ -205,4 +226,22 @@ with onto:
             | MediumSpellBaitDeck
             | SiegeDeck
             | CounterPushDeck
+        ]
+
+    class F2PBeatdownDeck(Deck):
+        equivalent_to = [
+            BeatdownDeck & F2PFriendlyDeck
+        ]
+
+    class ExpensiveDeck(Deck):
+        equivalent_to = [
+            Deck
+            & hasAverageElixirCost.some(
+                ConstrainedDatatype(float, min_inclusive=4.0)
+            )
+        ]
+
+    class CardInExpensiveDeck(Card):
+        equivalent_to = [
+            Card & appearsInDeck.some(ExpensiveDeck)
         ]

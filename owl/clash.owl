@@ -11,6 +11,13 @@
 <owl:ObjectProperty rdf:about="#containsCard">
   <rdfs:domain rdf:resource="#Deck"/>
   <rdfs:range rdf:resource="#Card"/>
+  <owl:inverseOf rdf:resource="#appearsInDeck"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#appearsInDeck">
+  <rdfs:domain rdf:resource="#Card"/>
+  <rdfs:range rdf:resource="#Deck"/>
+  <owl:inverseOf rdf:resource="#containsCard"/>
 </owl:ObjectProperty>
 
 <owl:DatatypeProperty rdf:about="#hasElixirCost">
@@ -33,6 +40,16 @@
 
 <owl:Class rdf:about="#Card">
   <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:unionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#TroopCard"/>
+        <rdf:Description rdf:about="#SpellCard"/>
+        <rdf:Description rdf:about="#BuildingCard"/>
+      </owl:unionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <owl:disjointWith rdf:resource="#Deck"/>
 </owl:Class>
 
 <owl:Class rdf:about="#Deck">
@@ -40,7 +57,8 @@
   <owl:equivalentClass>
     <owl:Restriction>
       <owl:onProperty rdf:resource="#containsCard"/>
-      <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">8</owl:cardinality>
+      <owl:onClass rdf:resource="#Card"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">8</owl:qualifiedCardinality>
     </owl:Restriction>
   </owl:equivalentClass>
 </owl:Class>
@@ -55,6 +73,20 @@
           <owl:onProperty rdf:resource="#hasRarity"/>
           <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Legendary</owl:hasValue>
         </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#NonLegendaryCard">
+  <rdfs:subClassOf rdf:resource="#Card"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Card"/>
+        <owl:Class>
+          <owl:complementOf rdf:resource="#LegendaryCard"/>
+        </owl:Class>
       </owl:intersectionOf>
     </owl:Class>
   </owl:equivalentClass>
@@ -162,12 +194,16 @@
 </owl:Class>
 
 <owl:Class rdf:about="#AirDefenceCard">
-  <rdfs:subClassOf rdf:resource="#TroopCard"/>
   <rdfs:subClassOf rdf:resource="#AirTargetingCard"/>
   <owl:equivalentClass>
     <owl:Class>
       <owl:intersectionOf rdf:parseType="Collection">
-        <rdf:Description rdf:about="#TroopCard"/>
+        <owl:Class>
+          <owl:unionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#TroopCard"/>
+            <rdf:Description rdf:about="#BuildingCard"/>
+          </owl:unionOf>
+        </owl:Class>
         <rdf:Description rdf:about="#AirTargetingCard"/>
       </owl:intersectionOf>
     </owl:Class>
@@ -175,12 +211,16 @@
 </owl:Class>
 
 <owl:Class rdf:about="#GroundDefenceCard">
-  <rdfs:subClassOf rdf:resource="#TroopCard"/>
   <rdfs:subClassOf rdf:resource="#GroundTargetingCard"/>
   <owl:equivalentClass>
     <owl:Class>
       <owl:intersectionOf rdf:parseType="Collection">
-        <rdf:Description rdf:about="#TroopCard"/>
+        <owl:Class>
+          <owl:unionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#TroopCard"/>
+            <rdf:Description rdf:about="#BuildingCard"/>
+          </owl:unionOf>
+        </owl:Class>
         <rdf:Description rdf:about="#GroundTargetingCard"/>
       </owl:intersectionOf>
     </owl:Class>
@@ -240,6 +280,22 @@
   </owl:equivalentClass>
 </owl:Class>
 
+<owl:Class rdf:about="#LegendaryFreeDeck">
+  <rdfs:subClassOf rdf:resource="#Deck"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Deck"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#containsCard"/>
+          <owl:allValuesFrom rdf:resource="#NonLegendaryCard"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#F2PFriendlyDeck"/>
+</owl:Class>
+
 <owl:Class rdf:about="#DeckWithAirCoverage">
   <rdfs:subClassOf rdf:resource="#Deck"/>
   <owl:equivalentClass>
@@ -271,7 +327,7 @@
         </owl:Restriction>
         <owl:Restriction>
           <owl:onProperty rdf:resource="#containsCard"/>
-          <owl:someValuesFrom rdf:resource="#GroundTargetingCard"/>
+          <owl:someValuesFrom rdf:resource="#GroundDefenceCard"/>
         </owl:Restriction>
         <owl:Restriction>
           <owl:onProperty rdf:resource="#containsCard"/>
@@ -485,30 +541,97 @@
   </owl:equivalentClass>
 </owl:Class>
 
+<owl:Class rdf:about="#F2PBeatdownDeck">
+  <rdfs:subClassOf rdf:resource="#Deck"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#BeatdownDeck"/>
+        <rdf:Description rdf:about="#F2PFriendlyDeck"/>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#F2PFriendlyDeck"/>
+  <rdfs:subClassOf rdf:resource="#BeatdownDeck"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ExpensiveDeck">
+  <rdfs:subClassOf rdf:resource="#Deck"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Deck"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasAverageElixirCost"/>
+          <owl:someValuesFrom>
+            <rdfs:Datatype>
+              <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+              <owl:withRestrictions>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.0</xsd:minInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </owl:withRestrictions>
+            </rdfs:Datatype>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#CardInExpensiveDeck">
+  <rdfs:subClassOf rdf:resource="#Card"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Card"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#appearsInDeck"/>
+          <owl:someValuesFrom rdf:resource="#ExpensiveDeck"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
 <owl:NamedIndividual rdf:about="#Musketeer">
   <rdf:type rdf:resource="#Card"/>
-  <rdf:type rdf:resource="#AirTargetingCard"/>
-  <rdf:type rdf:resource="#SupportTroop"/>
   <rdf:type rdf:resource="#TroopCard"/>
   <rdf:type rdf:resource="#MediumSpellBaitCard"/>
+  <rdf:type rdf:resource="#AirTargetingCard"/>
+  <rdf:type rdf:resource="#SupportTroop"/>
+  <rdf:type rdf:resource="#RangedAttackCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
   <rdf:type rdf:resource="#AirDefenceCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
+  <rdf:type rdf:resource="#GroundDefenceCard"/>
   <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</hasElixirCost>
   <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rare</hasRarity>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#Arrows">
   <rdf:type rdf:resource="#Card"/>
-  <rdf:type rdf:resource="#SwarmControlCard"/>
-  <rdf:type rdf:resource="#AirTargetingCard"/>
   <rdf:type rdf:resource="#SmallRemovalSpellCard"/>
+  <rdf:type rdf:resource="#SwarmControlCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#AirTargetingCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
   <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasElixirCost>
   <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Common</hasRarity>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#HogRider">
   <rdf:type rdf:resource="#Card"/>
-  <rdf:type rdf:resource="#WinConditionCard"/>
+  <rdf:type rdf:resource="#MeleeAttackCard"/>
   <rdf:type rdf:resource="#TroopCard"/>
+  <rdf:type rdf:resource="#BuildingTargetingCard"/>
+  <rdf:type rdf:resource="#WinConditionCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
   <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</hasElixirCost>
   <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rare</hasRarity>
 </owl:NamedIndividual>
@@ -516,7 +639,11 @@
 <owl:NamedIndividual rdf:about="#Cannon">
   <rdf:type rdf:resource="#Card"/>
   <rdf:type rdf:resource="#BuildingCard"/>
+  <rdf:type rdf:resource="#RangedAttackCard"/>
   <rdf:type rdf:resource="#TankAnswerCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
+  <rdf:type rdf:resource="#GroundDefenceCard"/>
   <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasElixirCost>
   <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Common</hasRarity>
 </owl:NamedIndividual>
@@ -524,7 +651,11 @@
 <owl:NamedIndividual rdf:about="#Skeletons">
   <rdf:type rdf:resource="#Card"/>
   <rdf:type rdf:resource="#SwarmCard"/>
+  <rdf:type rdf:resource="#MeleeAttackCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
   <rdf:type rdf:resource="#CycleCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
+  <rdf:type rdf:resource="#GroundDefenceCard"/>
   <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasElixirCost>
   <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Common</hasRarity>
 </owl:NamedIndividual>
@@ -532,38 +663,56 @@
 <owl:NamedIndividual rdf:about="#IceSpirit">
   <rdf:type rdf:resource="#Card"/>
   <rdf:type rdf:resource="#TroopCard"/>
+  <rdf:type rdf:resource="#AirTargetingCard"/>
+  <rdf:type rdf:resource="#SupportTroop"/>
+  <rdf:type rdf:resource="#RangedAttackCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
   <rdf:type rdf:resource="#CycleCard"/>
+  <rdf:type rdf:resource="#AirDefenceCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
+  <rdf:type rdf:resource="#GroundDefenceCard"/>
   <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasElixirCost>
   <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Common</hasRarity>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#IceGolem">
   <rdf:type rdf:resource="#Card"/>
+  <rdf:type rdf:resource="#MeleeAttackCard"/>
   <rdf:type rdf:resource="#TankCard"/>
+  <rdf:type rdf:resource="#BuildingTargetingCard"/>
+  <rdf:type rdf:resource="#SupportTroop"/>
   <rdf:type rdf:resource="#CycleCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
   <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasElixirCost>
   <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rare</hasRarity>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#MiniPEKKA">
   <rdf:type rdf:resource="#Card"/>
-  <rdf:type rdf:resource="#TankAnswerCard"/>
+  <rdf:type rdf:resource="#CounterPushTroop"/>
   <rdf:type rdf:resource="#TankCard"/>
+  <rdf:type rdf:resource="#MeleeAttackCard"/>
+  <rdf:type rdf:resource="#TankAnswerCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
+  <rdf:type rdf:resource="#GroundDefenceCard"/>
   <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</hasElixirCost>
   <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rare</hasRarity>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#Archers">
   <rdf:type rdf:resource="#Card"/>
-  <rdf:type rdf:resource="#SiegeSupportCard"/>
-  <rdf:type rdf:resource="#TankAnswerCard"/>
-  <rdf:type rdf:resource="#SwarmControlCard"/>
-  <rdf:type rdf:resource="#SupportTroop"/>
-  <rdf:type rdf:resource="#GroundTargetingCard"/>
   <rdf:type rdf:resource="#TroopCard"/>
-  <rdf:type rdf:resource="#AirTargetingCard"/>
+  <rdf:type rdf:resource="#SwarmControlCard"/>
+  <rdf:type rdf:resource="#SiegeSupportCard"/>
   <rdf:type rdf:resource="#MediumSpellBaitCard"/>
+  <rdf:type rdf:resource="#AirTargetingCard"/>
+  <rdf:type rdf:resource="#SupportTroop"/>
+  <rdf:type rdf:resource="#TankAnswerCard"/>
+  <rdf:type rdf:resource="#RangedAttackCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
   <rdf:type rdf:resource="#AirDefenceCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
   <rdf:type rdf:resource="#GroundDefenceCard"/>
   <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasElixirCost>
   <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Common</hasRarity>
@@ -571,14 +720,16 @@
 
 <owl:NamedIndividual rdf:about="#BabyDragon">
   <rdf:type rdf:resource="#Card"/>
-  <rdf:type rdf:resource="#SwarmControlCard"/>
-  <rdf:type rdf:resource="#SupportTroop"/>
-  <rdf:type rdf:resource="#FlyingCard"/>
   <rdf:type rdf:resource="#CounterPushTroop"/>
-  <rdf:type rdf:resource="#GroundTargetingCard"/>
   <rdf:type rdf:resource="#TankCard"/>
+  <rdf:type rdf:resource="#SwarmControlCard"/>
   <rdf:type rdf:resource="#AirTargetingCard"/>
+  <rdf:type rdf:resource="#FlyingCard"/>
+  <rdf:type rdf:resource="#SupportTroop"/>
+  <rdf:type rdf:resource="#RangedAttackCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
   <rdf:type rdf:resource="#AirDefenceCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
   <rdf:type rdf:resource="#GroundDefenceCard"/>
   <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</hasElixirCost>
   <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Epic</hasRarity>
@@ -587,21 +738,25 @@
 <owl:NamedIndividual rdf:about="#Balloon">
   <rdf:type rdf:resource="#Card"/>
   <rdf:type rdf:resource="#TroopCard"/>
-  <rdf:type rdf:resource="#WinConditionCard"/>
-  <rdf:type rdf:resource="#FlyingCard"/>
+  <rdf:type rdf:resource="#MeleeAttackCard"/>
   <rdf:type rdf:resource="#BuildingTargetingCard"/>
+  <rdf:type rdf:resource="#FlyingCard"/>
+  <rdf:type rdf:resource="#WinConditionCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
   <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</hasElixirCost>
   <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Epic</hasRarity>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#Bomber">
   <rdf:type rdf:resource="#Card"/>
-  <rdf:type rdf:resource="#TankAnswerCard"/>
   <rdf:type rdf:resource="#SwarmControlCard"/>
-  <rdf:type rdf:resource="#SupportTroop"/>
-  <rdf:type rdf:resource="#GroundTargetingCard"/>
   <rdf:type rdf:resource="#TroopCard"/>
+  <rdf:type rdf:resource="#SupportTroop"/>
+  <rdf:type rdf:resource="#TankAnswerCard"/>
+  <rdf:type rdf:resource="#RangedAttackCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
   <rdf:type rdf:resource="#CycleCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
   <rdf:type rdf:resource="#GroundDefenceCard"/>
   <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasElixirCost>
   <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Common</hasRarity>
@@ -609,11 +764,12 @@
 
 <owl:NamedIndividual rdf:about="#Fireball">
   <rdf:type rdf:resource="#Card"/>
-  <rdf:type rdf:resource="#DamagingSpellCard"/>
-  <rdf:type rdf:resource="#MediumSpellCard"/>
   <rdf:type rdf:resource="#SwarmControlCard"/>
-  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#DamagingSpellCard"/>
   <rdf:type rdf:resource="#AirTargetingCard"/>
+  <rdf:type rdf:resource="#MediumSpellCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
   <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</hasElixirCost>
   <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rare</hasRarity>
 </owl:NamedIndividual>
@@ -621,27 +777,33 @@
 <owl:NamedIndividual rdf:about="#Giant">
   <rdf:type rdf:resource="#Card"/>
   <rdf:type rdf:resource="#BigTankCard"/>
-  <rdf:type rdf:resource="#WinConditionCard"/>
+  <rdf:type rdf:resource="#MeleeAttackCard"/>
   <rdf:type rdf:resource="#BuildingTargetingCard"/>
+  <rdf:type rdf:resource="#WinConditionCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
   <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</hasElixirCost>
   <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rare</hasRarity>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#GoblinBarrel">
   <rdf:type rdf:resource="#Card"/>
-  <rdf:type rdf:resource="#SmallSpellBaitCard"/>
-  <rdf:type rdf:resource="#WinConditionCard"/>
   <rdf:type rdf:resource="#SpellCard"/>
+  <rdf:type rdf:resource="#SmallSpellBaitCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#WinConditionCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
   <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasElixirCost>
   <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Epic</hasRarity>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#Goblins">
   <rdf:type rdf:resource="#Card"/>
-  <rdf:type rdf:resource="#SwarmCard"/>
   <rdf:type rdf:resource="#SmallSpellBaitCard"/>
+  <rdf:type rdf:resource="#SwarmCard"/>
+  <rdf:type rdf:resource="#MeleeAttackCard"/>
   <rdf:type rdf:resource="#GroundTargetingCard"/>
   <rdf:type rdf:resource="#CycleCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
   <rdf:type rdf:resource="#GroundDefenceCard"/>
   <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasElixirCost>
   <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Common</hasRarity>
@@ -652,18 +814,24 @@
   <rdf:type rdf:resource="#BuildingCard"/>
   <rdf:type rdf:resource="#AirTargetingCard"/>
   <rdf:type rdf:resource="#TankAnswerCard"/>
+  <rdf:type rdf:resource="#RangedAttackCard"/>
   <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#AirDefenceCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
+  <rdf:type rdf:resource="#GroundDefenceCard"/>
   <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</hasElixirCost>
   <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rare</hasRarity>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#Knight">
   <rdf:type rdf:resource="#Card"/>
-  <rdf:type rdf:resource="#SiegeSupportCard"/>
-  <rdf:type rdf:resource="#SupportTroop"/>
   <rdf:type rdf:resource="#CounterPushTroop"/>
-  <rdf:type rdf:resource="#GroundTargetingCard"/>
   <rdf:type rdf:resource="#TankCard"/>
+  <rdf:type rdf:resource="#SiegeSupportCard"/>
+  <rdf:type rdf:resource="#MeleeAttackCard"/>
+  <rdf:type rdf:resource="#SupportTroop"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
   <rdf:type rdf:resource="#GroundDefenceCard"/>
   <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasElixirCost>
   <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Common</hasRarity>
@@ -672,13 +840,15 @@
 <owl:NamedIndividual rdf:about="#Minions">
   <rdf:type rdf:resource="#Card"/>
   <rdf:type rdf:resource="#SwarmCard"/>
-  <rdf:type rdf:resource="#TankAnswerCard"/>
   <rdf:type rdf:resource="#SwarmControlCard"/>
-  <rdf:type rdf:resource="#SmallSpellBaitCard"/>
-  <rdf:type rdf:resource="#FlyingCard"/>
-  <rdf:type rdf:resource="#GroundTargetingCard"/>
   <rdf:type rdf:resource="#AirTargetingCard"/>
+  <rdf:type rdf:resource="#FlyingCard"/>
+  <rdf:type rdf:resource="#TankAnswerCard"/>
+  <rdf:type rdf:resource="#SmallSpellBaitCard"/>
+  <rdf:type rdf:resource="#RangedAttackCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
   <rdf:type rdf:resource="#AirDefenceCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
   <rdf:type rdf:resource="#GroundDefenceCard"/>
   <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasElixirCost>
   <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Common</hasRarity>
@@ -686,11 +856,14 @@
 
 <owl:NamedIndividual rdf:about="#Mortar">
   <rdf:type rdf:resource="#Card"/>
-  <rdf:type rdf:resource="#BuildingTargetingCard"/>
   <rdf:type rdf:resource="#SwarmControlCard"/>
+  <rdf:type rdf:resource="#BuildingTargetingCard"/>
   <rdf:type rdf:resource="#SiegeBuildingCard"/>
-  <rdf:type rdf:resource="#GroundTargetingCard"/>
   <rdf:type rdf:resource="#WinConditionCard"/>
+  <rdf:type rdf:resource="#RangedAttackCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
+  <rdf:type rdf:resource="#GroundDefenceCard"/>
   <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</hasElixirCost>
   <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Common</hasRarity>
 </owl:NamedIndividual>
@@ -698,9 +871,11 @@
 <owl:NamedIndividual rdf:about="#PEKKA">
   <rdf:type rdf:resource="#Card"/>
   <rdf:type rdf:resource="#CounterPushTroop"/>
-  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#MeleeAttackCard"/>
   <rdf:type rdf:resource="#BigTankCard"/>
   <rdf:type rdf:resource="#TankAnswerCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
   <rdf:type rdf:resource="#GroundDefenceCard"/>
   <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</hasElixirCost>
   <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Epic</hasRarity>
@@ -709,9 +884,11 @@
 <owl:NamedIndividual rdf:about="#Prince">
   <rdf:type rdf:resource="#Card"/>
   <rdf:type rdf:resource="#CounterPushTroop"/>
-  <rdf:type rdf:resource="#GroundTargetingCard"/>
-  <rdf:type rdf:resource="#TankAnswerCard"/>
   <rdf:type rdf:resource="#TankCard"/>
+  <rdf:type rdf:resource="#MeleeAttackCard"/>
+  <rdf:type rdf:resource="#TankAnswerCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
   <rdf:type rdf:resource="#GroundDefenceCard"/>
   <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</hasElixirCost>
   <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Epic</hasRarity>
@@ -720,10 +897,11 @@
 <owl:NamedIndividual rdf:about="#Rocket">
   <rdf:type rdf:resource="#Card"/>
   <rdf:type rdf:resource="#DamagingSpellCard"/>
-  <rdf:type rdf:resource="#TankAnswerCard"/>
-  <rdf:type rdf:resource="#GroundTargetingCard"/>
   <rdf:type rdf:resource="#BigSpellCard"/>
   <rdf:type rdf:resource="#AirTargetingCard"/>
+  <rdf:type rdf:resource="#TankAnswerCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
   <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</hasElixirCost>
   <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rare</hasRarity>
 </owl:NamedIndividual>
@@ -731,10 +909,12 @@
 <owl:NamedIndividual rdf:about="#SkeletonArmy">
   <rdf:type rdf:resource="#Card"/>
   <rdf:type rdf:resource="#SwarmCard"/>
-  <rdf:type rdf:resource="#TankAnswerCard"/>
   <rdf:type rdf:resource="#SwarmControlCard"/>
+  <rdf:type rdf:resource="#MeleeAttackCard"/>
+  <rdf:type rdf:resource="#TankAnswerCard"/>
   <rdf:type rdf:resource="#SmallSpellBaitCard"/>
   <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
   <rdf:type rdf:resource="#GroundDefenceCard"/>
   <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasElixirCost>
   <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Epic</hasRarity>
@@ -744,12 +924,14 @@
   <rdf:type rdf:resource="#Card"/>
   <rdf:type rdf:resource="#SwarmCard"/>
   <rdf:type rdf:resource="#SwarmControlCard"/>
-  <rdf:type rdf:resource="#SmallSpellBaitCard"/>
-  <rdf:type rdf:resource="#SupportTroop"/>
-  <rdf:type rdf:resource="#GroundTargetingCard"/>
   <rdf:type rdf:resource="#AirTargetingCard"/>
-  <rdf:type rdf:resource="#AirDefenceCard"/>
+  <rdf:type rdf:resource="#SupportTroop"/>
+  <rdf:type rdf:resource="#SmallSpellBaitCard"/>
+  <rdf:type rdf:resource="#RangedAttackCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
   <rdf:type rdf:resource="#CycleCard"/>
+  <rdf:type rdf:resource="#AirDefenceCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
   <rdf:type rdf:resource="#GroundDefenceCard"/>
   <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasElixirCost>
   <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Common</hasRarity>
@@ -757,22 +939,28 @@
 
 <owl:NamedIndividual rdf:about="#Tesla">
   <rdf:type rdf:resource="#Card"/>
-  <rdf:type rdf:resource="#SiegeSupportCard"/>
   <rdf:type rdf:resource="#BuildingCard"/>
+  <rdf:type rdf:resource="#SiegeSupportCard"/>
   <rdf:type rdf:resource="#AirTargetingCard"/>
+  <rdf:type rdf:resource="#RangedAttackCard"/>
   <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#AirDefenceCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
+  <rdf:type rdf:resource="#GroundDefenceCard"/>
   <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</hasElixirCost>
   <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Common</hasRarity>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#Valkyrie">
   <rdf:type rdf:resource="#Card"/>
-  <rdf:type rdf:resource="#TankAnswerCard"/>
-  <rdf:type rdf:resource="#SwarmControlCard"/>
-  <rdf:type rdf:resource="#SupportTroop"/>
   <rdf:type rdf:resource="#CounterPushTroop"/>
-  <rdf:type rdf:resource="#GroundTargetingCard"/>
   <rdf:type rdf:resource="#TankCard"/>
+  <rdf:type rdf:resource="#SwarmControlCard"/>
+  <rdf:type rdf:resource="#MeleeAttackCard"/>
+  <rdf:type rdf:resource="#SupportTroop"/>
+  <rdf:type rdf:resource="#TankAnswerCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
   <rdf:type rdf:resource="#GroundDefenceCard"/>
   <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</hasElixirCost>
   <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rare</hasRarity>
@@ -780,14 +968,16 @@
 
 <owl:NamedIndividual rdf:about="#Witch">
   <rdf:type rdf:resource="#Card"/>
-  <rdf:type rdf:resource="#TankAnswerCard"/>
-  <rdf:type rdf:resource="#SwarmControlCard"/>
-  <rdf:type rdf:resource="#SupportTroop"/>
-  <rdf:type rdf:resource="#GroundTargetingCard"/>
   <rdf:type rdf:resource="#TroopCard"/>
-  <rdf:type rdf:resource="#AirTargetingCard"/>
+  <rdf:type rdf:resource="#SwarmControlCard"/>
   <rdf:type rdf:resource="#MediumSpellBaitCard"/>
+  <rdf:type rdf:resource="#AirTargetingCard"/>
+  <rdf:type rdf:resource="#SupportTroop"/>
+  <rdf:type rdf:resource="#TankAnswerCard"/>
+  <rdf:type rdf:resource="#RangedAttackCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
   <rdf:type rdf:resource="#AirDefenceCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
   <rdf:type rdf:resource="#GroundDefenceCard"/>
   <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</hasElixirCost>
   <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Epic</hasRarity>
@@ -795,24 +985,316 @@
 
 <owl:NamedIndividual rdf:about="#XBow">
   <rdf:type rdf:resource="#Card"/>
-  <rdf:type rdf:resource="#BuildingTargetingCard"/>
   <rdf:type rdf:resource="#SwarmControlCard"/>
+  <rdf:type rdf:resource="#BuildingTargetingCard"/>
   <rdf:type rdf:resource="#SiegeBuildingCard"/>
-  <rdf:type rdf:resource="#GroundTargetingCard"/>
   <rdf:type rdf:resource="#WinConditionCard"/>
+  <rdf:type rdf:resource="#RangedAttackCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
+  <rdf:type rdf:resource="#GroundDefenceCard"/>
   <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</hasElixirCost>
   <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Epic</hasRarity>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#Zap">
   <rdf:type rdf:resource="#Card"/>
+  <rdf:type rdf:resource="#SmallRemovalSpellCard"/>
   <rdf:type rdf:resource="#SwarmControlCard"/>
   <rdf:type rdf:resource="#GroundTargetingCard"/>
   <rdf:type rdf:resource="#AirTargetingCard"/>
-  <rdf:type rdf:resource="#SmallRemovalSpellCard"/>
   <rdf:type rdf:resource="#CycleCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
   <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasElixirCost>
   <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Common</hasRarity>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#TheLog">
+  <rdf:type rdf:resource="#Card"/>
+  <rdf:type rdf:resource="#SmallRemovalSpellCard"/>
+  <rdf:type rdf:resource="#SwarmControlCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#SiegeSupportCard"/>
+  <rdf:type rdf:resource="#CycleCard"/>
+  <rdf:type rdf:resource="#LegendaryCard"/>
+  <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasElixirCost>
+  <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Legendary</hasRarity>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#GoblinGang">
+  <rdf:type rdf:resource="#Card"/>
+  <rdf:type rdf:resource="#SwarmCard"/>
+  <rdf:type rdf:resource="#SwarmControlCard"/>
+  <rdf:type rdf:resource="#MeleeAttackCard"/>
+  <rdf:type rdf:resource="#AirTargetingCard"/>
+  <rdf:type rdf:resource="#TankAnswerCard"/>
+  <rdf:type rdf:resource="#SmallSpellBaitCard"/>
+  <rdf:type rdf:resource="#RangedAttackCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#AirDefenceCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
+  <rdf:type rdf:resource="#GroundDefenceCard"/>
+  <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasElixirCost>
+  <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Common</hasRarity>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DartGoblin">
+  <rdf:type rdf:resource="#Card"/>
+  <rdf:type rdf:resource="#TroopCard"/>
+  <rdf:type rdf:resource="#SiegeSupportCard"/>
+  <rdf:type rdf:resource="#AirTargetingCard"/>
+  <rdf:type rdf:resource="#SupportTroop"/>
+  <rdf:type rdf:resource="#SmallSpellBaitCard"/>
+  <rdf:type rdf:resource="#RangedAttackCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#AirDefenceCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
+  <rdf:type rdf:resource="#GroundDefenceCard"/>
+  <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasElixirCost>
+  <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rare</hasRarity>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Bats">
+  <rdf:type rdf:resource="#Card"/>
+  <rdf:type rdf:resource="#SwarmCard"/>
+  <rdf:type rdf:resource="#SwarmControlCard"/>
+  <rdf:type rdf:resource="#MeleeAttackCard"/>
+  <rdf:type rdf:resource="#AirTargetingCard"/>
+  <rdf:type rdf:resource="#FlyingCard"/>
+  <rdf:type rdf:resource="#SupportTroop"/>
+  <rdf:type rdf:resource="#TankAnswerCard"/>
+  <rdf:type rdf:resource="#SmallSpellBaitCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#CycleCard"/>
+  <rdf:type rdf:resource="#AirDefenceCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
+  <rdf:type rdf:resource="#GroundDefenceCard"/>
+  <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasElixirCost>
+  <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Common</hasRarity>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Firecracker">
+  <rdf:type rdf:resource="#Card"/>
+  <rdf:type rdf:resource="#TroopCard"/>
+  <rdf:type rdf:resource="#SwarmControlCard"/>
+  <rdf:type rdf:resource="#SiegeSupportCard"/>
+  <rdf:type rdf:resource="#MediumSpellBaitCard"/>
+  <rdf:type rdf:resource="#AirTargetingCard"/>
+  <rdf:type rdf:resource="#SupportTroop"/>
+  <rdf:type rdf:resource="#TankAnswerCard"/>
+  <rdf:type rdf:resource="#RangedAttackCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#AirDefenceCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
+  <rdf:type rdf:resource="#GroundDefenceCard"/>
+  <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasElixirCost>
+  <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Common</hasRarity>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BarbarianBarrel">
+  <rdf:type rdf:resource="#Card"/>
+  <rdf:type rdf:resource="#SmallRemovalSpellCard"/>
+  <rdf:type rdf:resource="#SwarmControlCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#CycleCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
+  <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasElixirCost>
+  <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Epic</hasRarity>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Princess">
+  <rdf:type rdf:resource="#Card"/>
+  <rdf:type rdf:resource="#TroopCard"/>
+  <rdf:type rdf:resource="#SwarmControlCard"/>
+  <rdf:type rdf:resource="#MediumSpellBaitCard"/>
+  <rdf:type rdf:resource="#AirTargetingCard"/>
+  <rdf:type rdf:resource="#SupportTroop"/>
+  <rdf:type rdf:resource="#SmallSpellBaitCard"/>
+  <rdf:type rdf:resource="#RangedAttackCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#AirDefenceCard"/>
+  <rdf:type rdf:resource="#GroundDefenceCard"/>
+  <rdf:type rdf:resource="#LegendaryCard"/>
+  <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasElixirCost>
+  <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Legendary</hasRarity>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ElectroWizard">
+  <rdf:type rdf:resource="#Card"/>
+  <rdf:type rdf:resource="#CounterPushTroop"/>
+  <rdf:type rdf:resource="#TroopCard"/>
+  <rdf:type rdf:resource="#SiegeSupportCard"/>
+  <rdf:type rdf:resource="#MediumSpellBaitCard"/>
+  <rdf:type rdf:resource="#AirTargetingCard"/>
+  <rdf:type rdf:resource="#SupportTroop"/>
+  <rdf:type rdf:resource="#TankAnswerCard"/>
+  <rdf:type rdf:resource="#RangedAttackCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#AirDefenceCard"/>
+  <rdf:type rdf:resource="#GroundDefenceCard"/>
+  <rdf:type rdf:resource="#LegendaryCard"/>
+  <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</hasElixirCost>
+  <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Legendary</hasRarity>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ElixirGolem">
+  <rdf:type rdf:resource="#Card"/>
+  <rdf:type rdf:resource="#BigTankCard"/>
+  <rdf:type rdf:resource="#MeleeAttackCard"/>
+  <rdf:type rdf:resource="#BuildingTargetingCard"/>
+  <rdf:type rdf:resource="#WinConditionCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
+  <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasElixirCost>
+  <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rare</hasRarity>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Ronin">
+  <rdf:type rdf:resource="#Card"/>
+  <rdf:type rdf:resource="#CounterPushTroop"/>
+  <rdf:type rdf:resource="#TankCard"/>
+  <rdf:type rdf:resource="#MeleeAttackCard"/>
+  <rdf:type rdf:resource="#SupportTroop"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#GroundDefenceCard"/>
+  <rdf:type rdf:resource="#LegendaryCard"/>
+  <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</hasElixirCost>
+  <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Legendary</hasRarity>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ElectroSpirit">
+  <rdf:type rdf:resource="#Card"/>
+  <rdf:type rdf:resource="#TroopCard"/>
+  <rdf:type rdf:resource="#AirTargetingCard"/>
+  <rdf:type rdf:resource="#SupportTroop"/>
+  <rdf:type rdf:resource="#RangedAttackCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#CycleCard"/>
+  <rdf:type rdf:resource="#AirDefenceCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
+  <rdf:type rdf:resource="#GroundDefenceCard"/>
+  <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasElixirCost>
+  <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Common</hasRarity>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#GoldenKnight">
+  <rdf:type rdf:resource="#Card"/>
+  <rdf:type rdf:resource="#CounterPushTroop"/>
+  <rdf:type rdf:resource="#TankCard"/>
+  <rdf:type rdf:resource="#SwarmControlCard"/>
+  <rdf:type rdf:resource="#MeleeAttackCard"/>
+  <rdf:type rdf:resource="#SupportTroop"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
+  <rdf:type rdf:resource="#GroundDefenceCard"/>
+  <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</hasElixirCost>
+  <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Champion</hasRarity>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MegaKnight">
+  <rdf:type rdf:resource="#Card"/>
+  <rdf:type rdf:resource="#CounterPushTroop"/>
+  <rdf:type rdf:resource="#SwarmControlCard"/>
+  <rdf:type rdf:resource="#MeleeAttackCard"/>
+  <rdf:type rdf:resource="#BigTankCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#GroundDefenceCard"/>
+  <rdf:type rdf:resource="#LegendaryCard"/>
+  <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</hasElixirCost>
+  <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Legendary</hasRarity>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Poison">
+  <rdf:type rdf:resource="#Card"/>
+  <rdf:type rdf:resource="#SwarmControlCard"/>
+  <rdf:type rdf:resource="#DamagingSpellCard"/>
+  <rdf:type rdf:resource="#AirTargetingCard"/>
+  <rdf:type rdf:resource="#MediumSpellCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
+  <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</hasElixirCost>
+  <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Epic</hasRarity>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Rage">
+  <rdf:type rdf:resource="#Card"/>
+  <rdf:type rdf:resource="#SwarmControlCard"/>
+  <rdf:type rdf:resource="#DamagingSpellCard"/>
+  <rdf:type rdf:resource="#AirTargetingCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#SmallSpellCard"/>
+  <rdf:type rdf:resource="#CycleCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
+  <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasElixirCost>
+  <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Epic</hasRarity>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SkeletonBarrel">
+  <rdf:type rdf:resource="#Card"/>
+  <rdf:type rdf:resource="#SwarmCard"/>
+  <rdf:type rdf:resource="#SwarmControlCard"/>
+  <rdf:type rdf:resource="#BuildingTargetingCard"/>
+  <rdf:type rdf:resource="#FlyingCard"/>
+  <rdf:type rdf:resource="#WinConditionCard"/>
+  <rdf:type rdf:resource="#SmallSpellBaitCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
+  <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasElixirCost>
+  <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Common</hasRarity>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Guards">
+  <rdf:type rdf:resource="#Card"/>
+  <rdf:type rdf:resource="#SwarmCard"/>
+  <rdf:type rdf:resource="#SwarmControlCard"/>
+  <rdf:type rdf:resource="#MeleeAttackCard"/>
+  <rdf:type rdf:resource="#TankAnswerCard"/>
+  <rdf:type rdf:resource="#SmallSpellBaitCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
+  <rdf:type rdf:resource="#GroundDefenceCard"/>
+  <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasElixirCost>
+  <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Epic</hasRarity>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Tornado">
+  <rdf:type rdf:resource="#Card"/>
+  <rdf:type rdf:resource="#SwarmControlCard"/>
+  <rdf:type rdf:resource="#DamagingSpellCard"/>
+  <rdf:type rdf:resource="#AirTargetingCard"/>
+  <rdf:type rdf:resource="#MediumSpellCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
+  <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasElixirCost>
+  <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Epic</hasRarity>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Wizard">
+  <rdf:type rdf:resource="#Card"/>
+  <rdf:type rdf:resource="#CounterPushTroop"/>
+  <rdf:type rdf:resource="#TroopCard"/>
+  <rdf:type rdf:resource="#SwarmControlCard"/>
+  <rdf:type rdf:resource="#MediumSpellBaitCard"/>
+  <rdf:type rdf:resource="#AirTargetingCard"/>
+  <rdf:type rdf:resource="#SupportTroop"/>
+  <rdf:type rdf:resource="#TankAnswerCard"/>
+  <rdf:type rdf:resource="#RangedAttackCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#AirDefenceCard"/>
+  <rdf:type rdf:resource="#NonLegendaryCard"/>
+  <rdf:type rdf:resource="#GroundDefenceCard"/>
+  <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</hasElixirCost>
+  <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rare</hasRarity>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Bandit">
+  <rdf:type rdf:resource="#Card"/>
+  <rdf:type rdf:resource="#CounterPushTroop"/>
+  <rdf:type rdf:resource="#MeleeAttackCard"/>
+  <rdf:type rdf:resource="#TroopCard"/>
+  <rdf:type rdf:resource="#GroundTargetingCard"/>
+  <rdf:type rdf:resource="#GroundDefenceCard"/>
+  <rdf:type rdf:resource="#LegendaryCard"/>
+  <hasElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasElixirCost>
+  <hasRarity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Legendary</hasRarity>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#MusketeerDeck">
@@ -825,9 +1307,9 @@
   <containsCard rdf:resource="#IceSpirit"/>
   <containsCard rdf:resource="#IceGolem"/>
   <containsCard rdf:resource="#MiniPEKKA"/>
-  <rdf:type rdf:resource="#DeckWithAirCoverage"/>
-  <rdf:type rdf:resource="#F2PFriendlyDeck"/>
+  <rdf:type rdf:resource="#BalancedDeck"/>
   <rdf:type rdf:resource="#CycleDeck"/>
+  <rdf:type rdf:resource="#LegendaryFreeDeck"/>
   <hasAverageElixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.75</hasAverageElixirCost>
 </owl:NamedIndividual>
 
@@ -863,6 +1345,26 @@
     <rdf:Description rdf:about="#Witch"/>
     <rdf:Description rdf:about="#XBow"/>
     <rdf:Description rdf:about="#Zap"/>
+    <rdf:Description rdf:about="#TheLog"/>
+    <rdf:Description rdf:about="#GoblinGang"/>
+    <rdf:Description rdf:about="#DartGoblin"/>
+    <rdf:Description rdf:about="#Bats"/>
+    <rdf:Description rdf:about="#Firecracker"/>
+    <rdf:Description rdf:about="#BarbarianBarrel"/>
+    <rdf:Description rdf:about="#Princess"/>
+    <rdf:Description rdf:about="#ElectroWizard"/>
+    <rdf:Description rdf:about="#ElixirGolem"/>
+    <rdf:Description rdf:about="#Ronin"/>
+    <rdf:Description rdf:about="#ElectroSpirit"/>
+    <rdf:Description rdf:about="#GoldenKnight"/>
+    <rdf:Description rdf:about="#MegaKnight"/>
+    <rdf:Description rdf:about="#Poison"/>
+    <rdf:Description rdf:about="#Rage"/>
+    <rdf:Description rdf:about="#SkeletonBarrel"/>
+    <rdf:Description rdf:about="#Guards"/>
+    <rdf:Description rdf:about="#Tornado"/>
+    <rdf:Description rdf:about="#Wizard"/>
+    <rdf:Description rdf:about="#Bandit"/>
   </owl:distinctMembers>
 </owl:AllDifferent>
 
