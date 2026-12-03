@@ -65,33 +65,6 @@ ns1:AirDefenceCard a owl:Class ;
             owl:intersectionOf ( [ a owl:Class ;
                         owl:unionOf ( ns1:TroopCard ns1:BuildingCard ) ] ns1:AirTargetingCard ) ] .
 
-ns1:Archers a ns1:AirTargetingCard,
-        ns1:Card,
-        ns1:GroundTargetingCard,
-        ns1:MediumSpellBaitCard,
-        ns1:RangedAttackCard,
-        ns1:SiegeSupportCard,
-        ns1:SupportTroop,
-        ns1:SwarmControlCard,
-        ns1:TankAnswerCard,
-        ns1:TroopCard,
-        owl:NamedIndividual ;
-    ns1:hasElixirCost 3 ;
-    ns1:hasRarity "Common"^^xsd:string .
-
-ns1:BabyDragon a ns1:AirTargetingCard,
-        ns1:Card,
-        ns1:CounterPushTroop,
-        ns1:FlyingCard,
-        ns1:GroundTargetingCard,
-        ns1:RangedAttackCard,
-        ns1:SupportTroop,
-        ns1:SwarmControlCard,
-        ns1:TankCard,
-        owl:NamedIndividual ;
-    ns1:hasElixirCost 4 ;
-    ns1:hasRarity "Epic"^^xsd:string .
-
 ns1:Balloon a ns1:BuildingTargetingCard,
         ns1:Card,
         ns1:FlyingCard,
@@ -102,15 +75,6 @@ ns1:Balloon a ns1:BuildingTargetingCard,
     ns1:hasElixirCost 5 ;
     ns1:hasRarity "Epic"^^xsd:string .
 
-ns1:Bandit a ns1:Card,
-        ns1:CounterPushTroop,
-        ns1:GroundTargetingCard,
-        ns1:MeleeAttackCard,
-        ns1:TroopCard,
-        owl:NamedIndividual ;
-    ns1:hasElixirCost 3 ;
-    ns1:hasRarity "Legendary"^^xsd:string .
-
 ns1:BarbarianBarrel a ns1:Card,
         ns1:GroundTargetingCard,
         ns1:SmallRemovalSpellCard,
@@ -118,20 +82,6 @@ ns1:BarbarianBarrel a ns1:Card,
         owl:NamedIndividual ;
     ns1:hasElixirCost 2 ;
     ns1:hasRarity "Epic"^^xsd:string .
-
-ns1:Bats a ns1:AirTargetingCard,
-        ns1:Card,
-        ns1:FlyingCard,
-        ns1:GroundTargetingCard,
-        ns1:MeleeAttackCard,
-        ns1:SmallSpellBaitCard,
-        ns1:SupportTroop,
-        ns1:SwarmCard,
-        ns1:SwarmControlCard,
-        ns1:TankAnswerCard,
-        owl:NamedIndividual ;
-    ns1:hasElixirCost 2 ;
-    ns1:hasRarity "Common"^^xsd:string .
 
 ns1:BigSpellCard a owl:Class ;
     rdfs:subClassOf ns1:SpellCard .
@@ -204,20 +154,6 @@ ns1:ElectroSpirit a ns1:AirTargetingCard,
     ns1:hasElixirCost 1 ;
     ns1:hasRarity "Common"^^xsd:string .
 
-ns1:ElectroWizard a ns1:AirTargetingCard,
-        ns1:Card,
-        ns1:CounterPushTroop,
-        ns1:GroundTargetingCard,
-        ns1:MediumSpellBaitCard,
-        ns1:RangedAttackCard,
-        ns1:SiegeSupportCard,
-        ns1:SupportTroop,
-        ns1:TankAnswerCard,
-        ns1:TroopCard,
-        owl:NamedIndividual ;
-    ns1:hasElixirCost 4 ;
-    ns1:hasRarity "Legendary"^^xsd:string .
-
 ns1:ElixirGolem a ns1:BigTankCard,
         ns1:BuildingTargetingCard,
         ns1:Card,
@@ -243,61 +179,6 @@ ns1:F2PFriendlyDeck a owl:Class ;
                         owl:maxQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
                         owl:onClass ns1:LegendaryCard ;
                         owl:onProperty ns1:containsCard ] ) ] .
-
-ns1:Fireball a ns1:AirTargetingCard,
-        ns1:Card,
-        ns1:DamagingSpellCard,
-        ns1:GroundTargetingCard,
-        ns1:MediumSpellCard,
-        ns1:SwarmControlCard,
-        owl:NamedIndividual ;
-    ns1:hasElixirCost 4 ;
-    ns1:hasRarity "Rare"^^xsd:string .
-
-ns1:Firecracker a ns1:AirTargetingCard,
-        ns1:Card,
-        ns1:GroundTargetingCard,
-        ns1:MediumSpellBaitCard,
-        ns1:RangedAttackCard,
-        ns1:SiegeSupportCard,
-        ns1:SupportTroop,
-        ns1:SwarmControlCard,
-        ns1:TankAnswerCard,
-        ns1:TroopCard,
-        owl:NamedIndividual ;
-    ns1:hasElixirCost 3 ;
-    ns1:hasRarity "Common"^^xsd:string .
-
-ns1:Giant a ns1:BigTankCard,
-        ns1:BuildingTargetingCard,
-        ns1:Card,
-        ns1:MeleeAttackCard,
-        ns1:WinConditionCard,
-        owl:NamedIndividual ;
-    ns1:hasElixirCost 5 ;
-    ns1:hasRarity "Rare"^^xsd:string .
-
-ns1:GoblinBarrel a ns1:Card,
-        ns1:GroundTargetingCard,
-        ns1:SmallSpellBaitCard,
-        ns1:SpellCard,
-        ns1:WinConditionCard,
-        owl:NamedIndividual ;
-    ns1:hasElixirCost 3 ;
-    ns1:hasRarity "Epic"^^xsd:string .
-
-ns1:GoblinGang a ns1:AirTargetingCard,
-        ns1:Card,
-        ns1:GroundTargetingCard,
-        ns1:MeleeAttackCard,
-        ns1:RangedAttackCard,
-        ns1:SmallSpellBaitCard,
-        ns1:SwarmCard,
-        ns1:SwarmControlCard,
-        ns1:TankAnswerCard,
-        owl:NamedIndividual ;
-    ns1:hasElixirCost 3 ;
-    ns1:hasRarity "Common"^^xsd:string .
 
 ns1:Goblins a ns1:Card,
         ns1:GroundTargetingCard,
@@ -336,27 +217,6 @@ ns1:Guards a ns1:Card,
     ns1:hasElixirCost 3 ;
     ns1:hasRarity "Epic"^^xsd:string .
 
-ns1:InfernoTower a ns1:AirTargetingCard,
-        ns1:BuildingCard,
-        ns1:Card,
-        ns1:GroundTargetingCard,
-        ns1:RangedAttackCard,
-        ns1:TankAnswerCard,
-        owl:NamedIndividual ;
-    ns1:hasElixirCost 5 ;
-    ns1:hasRarity "Rare"^^xsd:string .
-
-ns1:Knight a ns1:Card,
-        ns1:CounterPushTroop,
-        ns1:GroundTargetingCard,
-        ns1:MeleeAttackCard,
-        ns1:SiegeSupportCard,
-        ns1:SupportTroop,
-        ns1:TankCard,
-        owl:NamedIndividual ;
-    ns1:hasElixirCost 3 ;
-    ns1:hasRarity "Common"^^xsd:string .
-
 ns1:MediumSpellBaitDeck a owl:Class ;
     rdfs:subClassOf ns1:Deck ;
     owl:equivalentClass [ a owl:Class ;
@@ -368,16 +228,6 @@ ns1:MediumSpellBaitDeck a owl:Class ;
                         owl:onProperty ns1:containsCard ] [ a owl:Restriction ;
                         owl:onProperty ns1:containsCard ;
                         owl:someValuesFrom ns1:DamagingSpellCard ] ) ] .
-
-ns1:MegaKnight a ns1:BigTankCard,
-        ns1:Card,
-        ns1:CounterPushTroop,
-        ns1:GroundTargetingCard,
-        ns1:MeleeAttackCard,
-        ns1:SwarmControlCard,
-        owl:NamedIndividual ;
-    ns1:hasElixirCost 7 ;
-    ns1:hasRarity "Legendary"^^xsd:string .
 
 ns1:Minions a ns1:AirTargetingCard,
         ns1:Card,
@@ -409,49 +259,6 @@ ns1:NonLegendaryCard a owl:Class ;
             owl:intersectionOf ( ns1:Card [ a owl:Class ;
                         owl:complementOf ns1:LegendaryCard ] ) ] .
 
-ns1:PEKKA a ns1:BigTankCard,
-        ns1:Card,
-        ns1:CounterPushTroop,
-        ns1:GroundTargetingCard,
-        ns1:MeleeAttackCard,
-        ns1:TankAnswerCard,
-        owl:NamedIndividual ;
-    ns1:hasElixirCost 7 ;
-    ns1:hasRarity "Epic"^^xsd:string .
-
-ns1:Poison a ns1:AirTargetingCard,
-        ns1:Card,
-        ns1:DamagingSpellCard,
-        ns1:GroundTargetingCard,
-        ns1:MediumSpellCard,
-        ns1:SwarmControlCard,
-        owl:NamedIndividual ;
-    ns1:hasElixirCost 4 ;
-    ns1:hasRarity "Epic"^^xsd:string .
-
-ns1:Prince a ns1:Card,
-        ns1:CounterPushTroop,
-        ns1:GroundTargetingCard,
-        ns1:MeleeAttackCard,
-        ns1:TankAnswerCard,
-        ns1:TankCard,
-        owl:NamedIndividual ;
-    ns1:hasElixirCost 5 ;
-    ns1:hasRarity "Epic"^^xsd:string .
-
-ns1:Princess a ns1:AirTargetingCard,
-        ns1:Card,
-        ns1:GroundTargetingCard,
-        ns1:MediumSpellBaitCard,
-        ns1:RangedAttackCard,
-        ns1:SmallSpellBaitCard,
-        ns1:SupportTroop,
-        ns1:SwarmControlCard,
-        ns1:TroopCard,
-        owl:NamedIndividual ;
-    ns1:hasElixirCost 3 ;
-    ns1:hasRarity "Legendary"^^xsd:string .
-
 ns1:Rage a ns1:AirTargetingCard,
         ns1:Card,
         ns1:DamagingSpellCard,
@@ -461,16 +268,6 @@ ns1:Rage a ns1:AirTargetingCard,
         owl:NamedIndividual ;
     ns1:hasElixirCost 2 ;
     ns1:hasRarity "Epic"^^xsd:string .
-
-ns1:Rocket a ns1:AirTargetingCard,
-        ns1:BigSpellCard,
-        ns1:Card,
-        ns1:DamagingSpellCard,
-        ns1:GroundTargetingCard,
-        ns1:TankAnswerCard,
-        owl:NamedIndividual ;
-    ns1:hasElixirCost 6 ;
-    ns1:hasRarity "Rare"^^xsd:string .
 
 ns1:Ronin a ns1:Card,
         ns1:CounterPushTroop,
@@ -541,25 +338,6 @@ ns1:SpearGoblins a ns1:AirTargetingCard,
     ns1:hasElixirCost 2 ;
     ns1:hasRarity "Common"^^xsd:string .
 
-ns1:Tesla a ns1:AirTargetingCard,
-        ns1:BuildingCard,
-        ns1:Card,
-        ns1:GroundTargetingCard,
-        ns1:RangedAttackCard,
-        ns1:SiegeSupportCard,
-        owl:NamedIndividual ;
-    ns1:hasElixirCost 4 ;
-    ns1:hasRarity "Common"^^xsd:string .
-
-ns1:TheLog a ns1:Card,
-        ns1:GroundTargetingCard,
-        ns1:SiegeSupportCard,
-        ns1:SmallRemovalSpellCard,
-        ns1:SwarmControlCard,
-        owl:NamedIndividual ;
-    ns1:hasElixirCost 2 ;
-    ns1:hasRarity "Legendary"^^xsd:string .
-
 ns1:Tornado a ns1:AirTargetingCard,
         ns1:Card,
         ns1:DamagingSpellCard,
@@ -582,19 +360,6 @@ ns1:Valkyrie a ns1:Card,
     ns1:hasElixirCost 4 ;
     ns1:hasRarity "Rare"^^xsd:string .
 
-ns1:Witch a ns1:AirTargetingCard,
-        ns1:Card,
-        ns1:GroundTargetingCard,
-        ns1:MediumSpellBaitCard,
-        ns1:RangedAttackCard,
-        ns1:SupportTroop,
-        ns1:SwarmControlCard,
-        ns1:TankAnswerCard,
-        ns1:TroopCard,
-        owl:NamedIndividual ;
-    ns1:hasElixirCost 5 ;
-    ns1:hasRarity "Epic"^^xsd:string .
-
 ns1:Wizard a ns1:AirTargetingCard,
         ns1:Card,
         ns1:CounterPushTroop,
@@ -609,26 +374,6 @@ ns1:Wizard a ns1:AirTargetingCard,
     ns1:hasElixirCost 5 ;
     ns1:hasRarity "Rare"^^xsd:string .
 
-ns1:XBow a ns1:BuildingTargetingCard,
-        ns1:Card,
-        ns1:GroundTargetingCard,
-        ns1:RangedAttackCard,
-        ns1:SiegeBuildingCard,
-        ns1:SwarmControlCard,
-        ns1:WinConditionCard,
-        owl:NamedIndividual ;
-    ns1:hasElixirCost 6 ;
-    ns1:hasRarity "Epic"^^xsd:string .
-
-ns1:Zap a ns1:AirTargetingCard,
-        ns1:Card,
-        ns1:GroundTargetingCard,
-        ns1:SmallRemovalSpellCard,
-        ns1:SwarmControlCard,
-        owl:NamedIndividual ;
-    ns1:hasElixirCost 2 ;
-    ns1:hasRarity "Common"^^xsd:string .
-
 ns1:hasElixirCost a owl:DatatypeProperty,
         owl:FunctionalProperty ;
     rdfs:domain ns1:Card ;
@@ -639,14 +384,29 @@ ns1:hasRarity a owl:DatatypeProperty,
     rdfs:domain ns1:Card ;
     rdfs:range xsd:string .
 
-ns1:Arrows a ns1:AirTargetingCard,
-        ns1:Card,
+ns1:Bandit a ns1:Card,
+        ns1:CounterPushTroop,
         ns1:GroundTargetingCard,
-        ns1:SmallRemovalSpellCard,
-        ns1:SwarmControlCard,
+        ns1:MeleeAttackCard,
+        ns1:TroopCard,
         owl:NamedIndividual ;
-    ns1:appearsInDeck ns1:MusketeerDeck ;
+    ns1:appearsInDeck ns1:CounterPushExample ;
     ns1:hasElixirCost 3 ;
+    ns1:hasRarity "Legendary"^^xsd:string .
+
+ns1:Bats a ns1:AirTargetingCard,
+        ns1:Card,
+        ns1:FlyingCard,
+        ns1:GroundTargetingCard,
+        ns1:MeleeAttackCard,
+        ns1:SmallSpellBaitCard,
+        ns1:SupportTroop,
+        ns1:SwarmCard,
+        ns1:SwarmControlCard,
+        ns1:TankAnswerCard,
+        owl:NamedIndividual ;
+    ns1:appearsInDeck ns1:CounterPushExample ;
+    ns1:hasElixirCost 2 ;
     ns1:hasRarity "Common"^^xsd:string .
 
 ns1:BeatdownDeck a owl:Class ;
@@ -662,46 +422,70 @@ ns1:BeatdownDeck a owl:Class ;
                         owl:onProperty ns1:containsCard ;
                         owl:someValuesFrom ns1:DamagingSpellCard ] ) ] .
 
-ns1:Cannon a ns1:BuildingCard,
+ns1:ElectroWizard a ns1:AirTargetingCard,
+        ns1:Card,
+        ns1:CounterPushTroop,
+        ns1:GroundTargetingCard,
+        ns1:MediumSpellBaitCard,
+        ns1:RangedAttackCard,
+        ns1:SiegeSupportCard,
+        ns1:SupportTroop,
+        ns1:TankAnswerCard,
+        ns1:TroopCard,
+        owl:NamedIndividual ;
+    ns1:appearsInDeck ns1:CounterPushExample ;
+    ns1:hasElixirCost 4 ;
+    ns1:hasRarity "Legendary"^^xsd:string .
+
+ns1:Firecracker a ns1:AirTargetingCard,
+        ns1:Card,
+        ns1:GroundTargetingCard,
+        ns1:MediumSpellBaitCard,
+        ns1:RangedAttackCard,
+        ns1:SiegeSupportCard,
+        ns1:SupportTroop,
+        ns1:SwarmControlCard,
+        ns1:TankAnswerCard,
+        ns1:TroopCard,
+        owl:NamedIndividual ;
+    ns1:appearsInDeck ns1:MediumSpellBaitExample ;
+    ns1:hasElixirCost 3 ;
+    ns1:hasRarity "Common"^^xsd:string .
+
+ns1:GoblinBarrel a ns1:Card,
+        ns1:GroundTargetingCard,
+        ns1:SmallSpellBaitCard,
+        ns1:SpellCard,
+        ns1:WinConditionCard,
+        owl:NamedIndividual ;
+    ns1:appearsInDeck ns1:LogBaitDeck ;
+    ns1:hasElixirCost 3 ;
+    ns1:hasRarity "Epic"^^xsd:string .
+
+ns1:GoblinGang a ns1:AirTargetingCard,
+        ns1:Card,
+        ns1:GroundTargetingCard,
+        ns1:MeleeAttackCard,
+        ns1:RangedAttackCard,
+        ns1:SmallSpellBaitCard,
+        ns1:SwarmCard,
+        ns1:SwarmControlCard,
+        ns1:TankAnswerCard,
+        owl:NamedIndividual ;
+    ns1:appearsInDeck ns1:LogBaitDeck ;
+    ns1:hasElixirCost 3 ;
+    ns1:hasRarity "Common"^^xsd:string .
+
+ns1:InfernoTower a ns1:AirTargetingCard,
+        ns1:BuildingCard,
         ns1:Card,
         ns1:GroundTargetingCard,
         ns1:RangedAttackCard,
         ns1:TankAnswerCard,
         owl:NamedIndividual ;
-    ns1:appearsInDeck ns1:MusketeerDeck ;
-    ns1:hasElixirCost 3 ;
-    ns1:hasRarity "Common"^^xsd:string .
-
-ns1:HogRider a ns1:BuildingTargetingCard,
-        ns1:Card,
-        ns1:MeleeAttackCard,
-        ns1:TroopCard,
-        ns1:WinConditionCard,
-        owl:NamedIndividual ;
-    ns1:appearsInDeck ns1:MusketeerDeck ;
-    ns1:hasElixirCost 4 ;
+    ns1:appearsInDeck ns1:LogBaitDeck ;
+    ns1:hasElixirCost 5 ;
     ns1:hasRarity "Rare"^^xsd:string .
-
-ns1:IceGolem a ns1:BuildingTargetingCard,
-        ns1:Card,
-        ns1:MeleeAttackCard,
-        ns1:SupportTroop,
-        ns1:TankCard,
-        owl:NamedIndividual ;
-    ns1:appearsInDeck ns1:MusketeerDeck ;
-    ns1:hasElixirCost 2 ;
-    ns1:hasRarity "Rare"^^xsd:string .
-
-ns1:IceSpirit a ns1:AirTargetingCard,
-        ns1:Card,
-        ns1:GroundTargetingCard,
-        ns1:RangedAttackCard,
-        ns1:SupportTroop,
-        ns1:TroopCard,
-        owl:NamedIndividual ;
-    ns1:appearsInDeck ns1:MusketeerDeck ;
-    ns1:hasElixirCost 1 ;
-    ns1:hasRarity "Common"^^xsd:string .
 
 ns1:LegendaryCard a owl:Class ;
     rdfs:subClassOf ns1:Card ;
@@ -710,40 +494,102 @@ ns1:LegendaryCard a owl:Class ;
                         owl:hasValue "Legendary"^^xsd:string ;
                         owl:onProperty ns1:hasRarity ] ) ] .
 
-ns1:MiniPEKKA a ns1:Card,
+ns1:MegaKnight a ns1:BigTankCard,
+        ns1:Card,
+        ns1:CounterPushTroop,
+        ns1:GroundTargetingCard,
+        ns1:MeleeAttackCard,
+        ns1:SwarmControlCard,
+        owl:NamedIndividual ;
+    ns1:appearsInDeck ns1:CounterPushExample ;
+    ns1:hasElixirCost 7 ;
+    ns1:hasRarity "Legendary"^^xsd:string .
+
+ns1:Poison a ns1:AirTargetingCard,
+        ns1:Card,
+        ns1:DamagingSpellCard,
+        ns1:GroundTargetingCard,
+        ns1:MediumSpellCard,
+        ns1:SwarmControlCard,
+        owl:NamedIndividual ;
+    ns1:appearsInDeck ns1:CounterPushExample ;
+    ns1:hasElixirCost 4 ;
+    ns1:hasRarity "Epic"^^xsd:string .
+
+ns1:Prince a ns1:Card,
         ns1:CounterPushTroop,
         ns1:GroundTargetingCard,
         ns1:MeleeAttackCard,
         ns1:TankAnswerCard,
         ns1:TankCard,
         owl:NamedIndividual ;
-    ns1:appearsInDeck ns1:MusketeerDeck ;
-    ns1:hasElixirCost 4 ;
-    ns1:hasRarity "Rare"^^xsd:string .
+    ns1:appearsInDeck ns1:ExpensiveBeatdownDeck ;
+    ns1:hasElixirCost 5 ;
+    ns1:hasRarity "Epic"^^xsd:string .
 
-ns1:Musketeer a ns1:AirTargetingCard,
+ns1:Princess a ns1:AirTargetingCard,
+        ns1:Card,
+        ns1:GroundTargetingCard,
+        ns1:MediumSpellBaitCard,
+        ns1:RangedAttackCard,
+        ns1:SmallSpellBaitCard,
+        ns1:SupportTroop,
+        ns1:SwarmControlCard,
+        ns1:TroopCard,
+        owl:NamedIndividual ;
+    ns1:appearsInDeck ns1:LogBaitDeck ;
+    ns1:hasElixirCost 3 ;
+    ns1:hasRarity "Legendary"^^xsd:string .
+
+ns1:SmallSpellCard a owl:Class ;
+    rdfs:subClassOf ns1:SpellCard .
+
+ns1:Tesla a ns1:AirTargetingCard,
+        ns1:BuildingCard,
+        ns1:Card,
+        ns1:GroundTargetingCard,
+        ns1:RangedAttackCard,
+        ns1:SiegeSupportCard,
+        owl:NamedIndividual ;
+    ns1:appearsInDeck ns1:XBowSiegeDeck ;
+    ns1:hasElixirCost 4 ;
+    ns1:hasRarity "Common"^^xsd:string .
+
+ns1:Witch a ns1:AirTargetingCard,
         ns1:Card,
         ns1:GroundTargetingCard,
         ns1:MediumSpellBaitCard,
         ns1:RangedAttackCard,
         ns1:SupportTroop,
+        ns1:SwarmControlCard,
+        ns1:TankAnswerCard,
         ns1:TroopCard,
         owl:NamedIndividual ;
-    ns1:appearsInDeck ns1:MusketeerDeck ;
-    ns1:hasElixirCost 4 ;
-    ns1:hasRarity "Rare"^^xsd:string .
+    ns1:appearsInDeck ns1:ExpensiveBeatdownDeck ;
+    ns1:hasElixirCost 5 ;
+    ns1:hasRarity "Epic"^^xsd:string .
 
-ns1:Skeletons a ns1:Card,
+ns1:XBow a ns1:BuildingTargetingCard,
+        ns1:Card,
         ns1:GroundTargetingCard,
-        ns1:MeleeAttackCard,
-        ns1:SwarmCard,
+        ns1:RangedAttackCard,
+        ns1:SiegeBuildingCard,
+        ns1:SwarmControlCard,
+        ns1:WinConditionCard,
         owl:NamedIndividual ;
-    ns1:appearsInDeck ns1:MusketeerDeck ;
-    ns1:hasElixirCost 1 ;
-    ns1:hasRarity "Common"^^xsd:string .
+    ns1:appearsInDeck ns1:XBowSiegeDeck ;
+    ns1:hasElixirCost 6 ;
+    ns1:hasRarity "Epic"^^xsd:string .
 
-ns1:SmallSpellCard a owl:Class ;
-    rdfs:subClassOf ns1:SpellCard .
+ns1:Zap a ns1:AirTargetingCard,
+        ns1:Card,
+        ns1:GroundTargetingCard,
+        ns1:SmallRemovalSpellCard,
+        ns1:SwarmControlCard,
+        owl:NamedIndividual ;
+    ns1:appearsInDeck ns1:CounterPushExample ;
+    ns1:hasElixirCost 2 ;
+    ns1:hasRarity "Common"^^xsd:string .
 
 ns1:appearsInDeck a owl:ObjectProperty ;
     rdfs:domain ns1:Card ;
@@ -755,21 +601,231 @@ ns1:hasAverageElixirCost a owl:DatatypeProperty,
     rdfs:domain ns1:Deck ;
     rdfs:range xsd:decimal .
 
+ns1:Arrows a ns1:AirTargetingCard,
+        ns1:Card,
+        ns1:GroundTargetingCard,
+        ns1:SmallRemovalSpellCard,
+        ns1:SwarmControlCard,
+        owl:NamedIndividual ;
+    ns1:appearsInDeck ns1:ModifiedMusketeerDeck,
+        ns1:MusketeerDeck ;
+    ns1:hasElixirCost 3 ;
+    ns1:hasRarity "Common"^^xsd:string .
+
+ns1:BabyDragon a ns1:AirTargetingCard,
+        ns1:Card,
+        ns1:CounterPushTroop,
+        ns1:FlyingCard,
+        ns1:GroundTargetingCard,
+        ns1:RangedAttackCard,
+        ns1:SupportTroop,
+        ns1:SwarmControlCard,
+        ns1:TankCard,
+        owl:NamedIndividual ;
+    ns1:appearsInDeck ns1:ExpensiveBeatdownDeck,
+        ns1:GiantBeatdownDeck ;
+    ns1:hasElixirCost 4 ;
+    ns1:hasRarity "Epic"^^xsd:string .
+
+ns1:IceGolem a ns1:BuildingTargetingCard,
+        ns1:Card,
+        ns1:MeleeAttackCard,
+        ns1:SupportTroop,
+        ns1:TankCard,
+        owl:NamedIndividual ;
+    ns1:appearsInDeck ns1:ModifiedMusketeerDeck,
+        ns1:MusketeerDeck ;
+    ns1:hasElixirCost 2 ;
+    ns1:hasRarity "Rare"^^xsd:string .
+
+ns1:Knight a ns1:Card,
+        ns1:CounterPushTroop,
+        ns1:GroundTargetingCard,
+        ns1:MeleeAttackCard,
+        ns1:SiegeSupportCard,
+        ns1:SupportTroop,
+        ns1:TankCard,
+        owl:NamedIndividual ;
+    ns1:appearsInDeck ns1:LogBaitDeck,
+        ns1:XBowSiegeDeck ;
+    ns1:hasElixirCost 3 ;
+    ns1:hasRarity "Common"^^xsd:string .
+
 ns1:MediumSpellCard a owl:Class ;
     rdfs:subClassOf ns1:SpellCard .
+
+ns1:PEKKA a ns1:BigTankCard,
+        ns1:Card,
+        ns1:CounterPushTroop,
+        ns1:GroundTargetingCard,
+        ns1:MeleeAttackCard,
+        ns1:TankAnswerCard,
+        owl:NamedIndividual ;
+    ns1:appearsInDeck ns1:CounterPushExample,
+        ns1:ExpensiveBeatdownDeck ;
+    ns1:hasElixirCost 7 ;
+    ns1:hasRarity "Epic"^^xsd:string .
+
+ns1:Rocket a ns1:AirTargetingCard,
+        ns1:BigSpellCard,
+        ns1:Card,
+        ns1:DamagingSpellCard,
+        ns1:GroundTargetingCard,
+        ns1:TankAnswerCard,
+        owl:NamedIndividual ;
+    ns1:appearsInDeck ns1:ExpensiveBeatdownDeck,
+        ns1:LogBaitDeck ;
+    ns1:hasElixirCost 6 ;
+    ns1:hasRarity "Rare"^^xsd:string .
 
 ns1:SiegeBuildingCard a owl:Class ;
     rdfs:subClassOf ns1:BuildingCard .
 
+ns1:TheLog a ns1:Card,
+        ns1:GroundTargetingCard,
+        ns1:SiegeSupportCard,
+        ns1:SmallRemovalSpellCard,
+        ns1:SwarmControlCard,
+        owl:NamedIndividual ;
+    ns1:appearsInDeck ns1:LogBaitDeck,
+        ns1:XBowSiegeDeck ;
+    ns1:hasElixirCost 2 ;
+    ns1:hasRarity "Legendary"^^xsd:string .
+
+ns1:Giant a ns1:BigTankCard,
+        ns1:BuildingTargetingCard,
+        ns1:Card,
+        ns1:MeleeAttackCard,
+        ns1:WinConditionCard,
+        owl:NamedIndividual ;
+    ns1:appearsInDeck ns1:ExpensiveBeatdownDeck,
+        ns1:GiantBeatdownDeck,
+        ns1:ModifiedMusketeerDeck ;
+    ns1:hasElixirCost 5 ;
+    ns1:hasRarity "Rare"^^xsd:string .
+
+ns1:HogRider a ns1:BuildingTargetingCard,
+        ns1:Card,
+        ns1:MeleeAttackCard,
+        ns1:TroopCard,
+        ns1:WinConditionCard,
+        owl:NamedIndividual ;
+    ns1:appearsInDeck ns1:CounterPushExample,
+        ns1:MediumSpellBaitExample,
+        ns1:MusketeerDeck ;
+    ns1:hasElixirCost 4 ;
+    ns1:hasRarity "Rare"^^xsd:string .
+
+ns1:MiniPEKKA a ns1:Card,
+        ns1:CounterPushTroop,
+        ns1:GroundTargetingCard,
+        ns1:MeleeAttackCard,
+        ns1:TankAnswerCard,
+        ns1:TankCard,
+        owl:NamedIndividual ;
+    ns1:appearsInDeck ns1:GiantBeatdownDeck,
+        ns1:ModifiedMusketeerDeck,
+        ns1:MusketeerDeck ;
+    ns1:hasElixirCost 4 ;
+    ns1:hasRarity "Rare"^^xsd:string .
+
+ns1:Archers a ns1:AirTargetingCard,
+        ns1:Card,
+        ns1:GroundTargetingCard,
+        ns1:MediumSpellBaitCard,
+        ns1:RangedAttackCard,
+        ns1:SiegeSupportCard,
+        ns1:SupportTroop,
+        ns1:SwarmControlCard,
+        ns1:TankAnswerCard,
+        ns1:TroopCard,
+        owl:NamedIndividual ;
+    ns1:appearsInDeck ns1:ExpensiveBeatdownDeck,
+        ns1:GiantBeatdownDeck,
+        ns1:MediumSpellBaitExample,
+        ns1:XBowSiegeDeck ;
+    ns1:hasElixirCost 3 ;
+    ns1:hasRarity "Common"^^xsd:string .
+
 ns1:BigTankCard a owl:Class ;
     rdfs:subClassOf ns1:TankCard .
+
+ns1:Cannon a ns1:BuildingCard,
+        ns1:Card,
+        ns1:GroundTargetingCard,
+        ns1:RangedAttackCard,
+        ns1:TankAnswerCard,
+        owl:NamedIndividual ;
+    ns1:appearsInDeck ns1:GiantBeatdownDeck,
+        ns1:MediumSpellBaitExample,
+        ns1:ModifiedMusketeerDeck,
+        ns1:MusketeerDeck ;
+    ns1:hasElixirCost 3 ;
+    ns1:hasRarity "Common"^^xsd:string .
+
+ns1:Fireball a ns1:AirTargetingCard,
+        ns1:Card,
+        ns1:DamagingSpellCard,
+        ns1:GroundTargetingCard,
+        ns1:MediumSpellCard,
+        ns1:SwarmControlCard,
+        owl:NamedIndividual ;
+    ns1:appearsInDeck ns1:ExpensiveBeatdownDeck,
+        ns1:GiantBeatdownDeck,
+        ns1:MediumSpellBaitExample,
+        ns1:XBowSiegeDeck ;
+    ns1:hasElixirCost 4 ;
+    ns1:hasRarity "Rare"^^xsd:string .
 
 ns1:FlyingCard a owl:Class ;
     rdfs:subClassOf ns1:Card .
 
+ns1:Musketeer a ns1:AirTargetingCard,
+        ns1:Card,
+        ns1:GroundTargetingCard,
+        ns1:MediumSpellBaitCard,
+        ns1:RangedAttackCard,
+        ns1:SupportTroop,
+        ns1:TroopCard,
+        owl:NamedIndividual ;
+    ns1:appearsInDeck ns1:GiantBeatdownDeck,
+        ns1:MediumSpellBaitExample,
+        ns1:ModifiedMusketeerDeck,
+        ns1:MusketeerDeck ;
+    ns1:hasElixirCost 4 ;
+    ns1:hasRarity "Rare"^^xsd:string .
+
 ns1:SmallRemovalSpellCard a owl:Class ;
     rdfs:subClassOf ns1:DamagingSpellCard,
         ns1:SmallSpellCard .
+
+ns1:IceSpirit a ns1:AirTargetingCard,
+        ns1:Card,
+        ns1:GroundTargetingCard,
+        ns1:RangedAttackCard,
+        ns1:SupportTroop,
+        ns1:TroopCard,
+        owl:NamedIndividual ;
+    ns1:appearsInDeck ns1:LogBaitDeck,
+        ns1:MediumSpellBaitExample,
+        ns1:ModifiedMusketeerDeck,
+        ns1:MusketeerDeck,
+        ns1:XBowSiegeDeck ;
+    ns1:hasElixirCost 1 ;
+    ns1:hasRarity "Common"^^xsd:string .
+
+ns1:Skeletons a ns1:Card,
+        ns1:GroundTargetingCard,
+        ns1:MeleeAttackCard,
+        ns1:SwarmCard,
+        owl:NamedIndividual ;
+    ns1:appearsInDeck ns1:GiantBeatdownDeck,
+        ns1:MediumSpellBaitExample,
+        ns1:ModifiedMusketeerDeck,
+        ns1:MusketeerDeck,
+        ns1:XBowSiegeDeck ;
+    ns1:hasElixirCost 1 ;
+    ns1:hasRarity "Common"^^xsd:string .
 
 ns1:SpellCard a owl:Class ;
     rdfs:subClassOf ns1:Card .
@@ -777,8 +833,80 @@ ns1:SpellCard a owl:Class ;
 ns1:BuildingTargetingCard a owl:Class ;
     rdfs:subClassOf ns1:Card .
 
+ns1:CounterPushExample a ns1:Deck,
+        owl:NamedIndividual ;
+    ns1:containsCard ns1:Bandit,
+        ns1:Bats,
+        ns1:ElectroWizard,
+        ns1:HogRider,
+        ns1:MegaKnight,
+        ns1:PEKKA,
+        ns1:Poison,
+        ns1:Zap ;
+    ns1:hasAverageElixirCost 4.125 .
+
+ns1:ExpensiveBeatdownDeck a ns1:Deck,
+        owl:NamedIndividual ;
+    ns1:containsCard ns1:Archers,
+        ns1:BabyDragon,
+        ns1:Fireball,
+        ns1:Giant,
+        ns1:PEKKA,
+        ns1:Prince,
+        ns1:Rocket,
+        ns1:Witch ;
+    ns1:hasAverageElixirCost 4.875 .
+
+ns1:GiantBeatdownDeck a ns1:Deck,
+        owl:NamedIndividual ;
+    ns1:containsCard ns1:Archers,
+        ns1:BabyDragon,
+        ns1:Cannon,
+        ns1:Fireball,
+        ns1:Giant,
+        ns1:MiniPEKKA,
+        ns1:Musketeer,
+        ns1:Skeletons ;
+    ns1:hasAverageElixirCost 3.5 .
+
+ns1:LogBaitDeck a ns1:Deck,
+        owl:NamedIndividual ;
+    ns1:containsCard ns1:GoblinBarrel,
+        ns1:GoblinGang,
+        ns1:IceSpirit,
+        ns1:InfernoTower,
+        ns1:Knight,
+        ns1:Princess,
+        ns1:Rocket,
+        ns1:TheLog ;
+    ns1:hasAverageElixirCost 3.25 .
+
 ns1:MediumSpellBaitCard a owl:Class ;
     rdfs:subClassOf ns1:Card .
+
+ns1:MediumSpellBaitExample a ns1:Deck,
+        owl:NamedIndividual ;
+    ns1:containsCard ns1:Archers,
+        ns1:Cannon,
+        ns1:Fireball,
+        ns1:Firecracker,
+        ns1:HogRider,
+        ns1:IceSpirit,
+        ns1:Musketeer,
+        ns1:Skeletons ;
+    ns1:hasAverageElixirCost 2.875 .
+
+ns1:ModifiedMusketeerDeck a ns1:Deck,
+        owl:NamedIndividual ;
+    ns1:containsCard ns1:Arrows,
+        ns1:Cannon,
+        ns1:Giant,
+        ns1:IceGolem,
+        ns1:IceSpirit,
+        ns1:MiniPEKKA,
+        ns1:Musketeer,
+        ns1:Skeletons ;
+    ns1:hasAverageElixirCost 2.875 .
 
 ns1:MusketeerDeck a ns1:Deck,
         owl:NamedIndividual ;
@@ -794,6 +922,18 @@ ns1:MusketeerDeck a ns1:Deck,
 
 ns1:SiegeSupportCard a owl:Class ;
     rdfs:subClassOf ns1:Card .
+
+ns1:XBowSiegeDeck a ns1:Deck,
+        owl:NamedIndividual ;
+    ns1:containsCard ns1:Archers,
+        ns1:Fireball,
+        ns1:IceSpirit,
+        ns1:Knight,
+        ns1:Skeletons,
+        ns1:Tesla,
+        ns1:TheLog,
+        ns1:XBow ;
+    ns1:hasAverageElixirCost 3.0 .
 
 ns1:BuildingCard a owl:Class ;
     rdfs:subClassOf ns1:Card .

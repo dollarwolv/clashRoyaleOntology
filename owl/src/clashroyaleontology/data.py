@@ -694,6 +694,3 @@ with onto:
         ice_golem,
         mini_pekka
     ])
-    # Calculate the average elixir cost externally.
-    costs = [card.hasElixirCost for card in cards]
-    deck1.hasAverageElixirCost = sum(costs) / len(costs)
