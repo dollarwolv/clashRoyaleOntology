@@ -7,6 +7,12 @@ def create_card(name, *categories, **attributes):
     card.is_a.extend(categories)
     return card
 
+def create_deck(name, cards):
+    deck = Deck(name, containsCard=cards)
+    
+    costs = [card.hasElixirCost for card in cards]
+    deck.hasAverageElixirCost = sum(costs) / len(costs)
+    return deck
 
 with onto:
     musketeer = create_card(
@@ -598,8 +604,10 @@ with onto:
 
 
     AllDifferent(Card.instances())
+    
+    
 
-    cards = [
+    deck1 = create_deck("MusketeerDeck", [
         musketeer,
         arrows,
         hog_rider,
@@ -607,11 +615,85 @@ with onto:
         skeletons,
         ice_spirit,
         ice_golem,
-        mini_pekka,
-    ]
+        mini_pekka
+    ])
 
-    deck1 = Deck("MusketeerDeck", containsCard=cards)
-
+    deck2 = create_deck("GiantBeatdownDeck", [
+        giant,
+        musketeer,
+        archers,
+        baby_dragon,
+        fireball,
+        cannon,
+        skeletons,
+        mini_pekka
+    ])
+    
+    deck3 = create_deck("ExpensiveBeatdownDeck", [
+        giant,
+        pekka,
+        rocket,
+        prince,
+        witch,
+        baby_dragon,
+        fireball,
+        archers
+    ])
+    
+    deck4 = create_deck("LogBaitDeck", [
+        goblin_barrel,
+        princess,
+        goblin_gang,
+        knight,
+        inferno_tower,
+        rocket,
+        the_log,
+        ice_spirit
+    ])
+    
+    deck5 = create_deck("MediumSpellBaitExample", [
+        hog_rider,
+        musketeer,
+        archers,
+        firecracker,
+        fireball,
+        cannon,
+        skeletons,
+        ice_spirit
+    ])
+    
+    deck6 = create_deck("XBowSiegeDeck", [
+        x_bow,
+        tesla,
+        archers,
+        knight,
+        fireball,
+        the_log,
+        skeletons,
+        ice_spirit
+    ])
+    
+    deck7 = create_deck("CounterPushExample", [
+        pekka,
+        bandit,
+        electro_wizard,
+        hog_rider,
+        poison,
+        zap,
+        mega_knight,
+        bats
+    ])
+    
+    deck8 = create_deck("ModifiedMusketeerDeck", [
+        musketeer,
+        arrows,
+        giant,
+        cannon,
+        skeletons,
+        ice_spirit,
+        ice_golem,
+        mini_pekka
+    ])
     # Calculate the average elixir cost externally.
     costs = [card.hasElixirCost for card in cards]
     deck1.hasAverageElixirCost = sum(costs) / len(costs)
