@@ -12,12 +12,16 @@ type(?X, ?Super) :- type(?X, ?Sub), g(?Sub, rdfs:subClassOf, ?Super) .
 deck(?D)                 :- type(?D, :Deck) .
 card(?C)                 :- type(?C, :Card) .
 contains_card(?D, ?C)    :- g(?D, :containsCard, ?C) .
+appears_in_deck(?C, ?D)  :- contains_card(?D, ?C) .
 has_elixir_cost(?C, ?E)  :- g(?C, :hasElixirCost, ?E) .
 has_rarity(?C, ?R)       :- g(?C, :hasRarity, ?R) .
 
 type(?C, :AirDefenceCard)    :- type(?C, :TroopCard), type(?C, :AirTargetingCard) .
+type(?C, :AirDefenceCard)    :- type(?C, :BuildingCard), type(?C, :AirTargetingCard) .
 type(?C, :GroundDefenceCard) :- type(?C, :TroopCard), type(?C, :GroundTargetingCard) .
+type(?C, :GroundDefenceCard) :- type(?C, :BuildingCard), type(?C, :GroundTargetingCard) .
 type(?C, :LegendaryCard)     :- card(?C), has_rarity(?C, "Legendary") .
+non_legendary_card(?C) :- card(?C), ~type(?C, :LegendaryCard) .
 type(?C, :CycleCard)         :- card(?C), has_elixir_cost(?C, ?E), ?E <= 2 .
 
 deck_total_elixir(?D, #sum(?E, ?C)) :-
@@ -26,17 +30,23 @@ deck_total_elixir(?D, #sum(?E, ?C)) :-
 deck_avg_elixir(?D, ?Total / 8.0) :-
     deck_total_elixir(?D, ?Total) .
 
-% DECK CLASSIFICATIONS 
+% DECK CLASSIFICATIONS
 deck_with_air_coverage(?D) :-
     deck(?D),
     contains_card(?D, ?C), type(?C, :AirTargetingCard) .
 
-% CQ1: BalancedDeck (WinCondition, AirDefence, GroundTargeting, TankAnswer, SwarmControl, DamagingSpell)
+has_legendary(?D) :-
+    contains_card(?D, ?L), type(?L, :LegendaryCard) .
+
+legendary_free_deck(?D) :-
+    deck(?D), ~has_legendary(?D) .
+
+% CQ1: BalancedDeck (WinCondition, AirDefence, GroundDefence, TankAnswer, SwarmControl, DamagingSpell)
 balanced_deck(?D) :-
     deck(?D),
     contains_card(?D, ?R1), type(?R1, :WinConditionCard),
     contains_card(?D, ?R2), type(?R2, :AirDefenceCard),
-    contains_card(?D, ?R3), type(?R3, :GroundTargetingCard),
+    contains_card(?D, ?R3), type(?R3, :GroundDefenceCard),
     contains_card(?D, ?R4), type(?R4, :TankAnswerCard),
     contains_card(?D, ?R5), type(?R5, :SwarmControlCard),
     contains_card(?D, ?R6), type(?R6, :DamagingSpellCard) .
@@ -49,7 +59,7 @@ beatdown_deck(?D) :-
     contains_card(?D, ?S2), type(?S2, :SupportTroop), ?S1 != ?S2,
     contains_card(?D, ?Sp), type(?Sp, :DamagingSpellCard) .
 
-% CQ3: F2PFriendlyDeck (at most 2 LegendaryCards via stratified negation)
+% CQ8: F2PFriendlyDeck (at most 2 LegendaryCards via stratified negation)
 has_three_legendaries(?D) :-
     contains_card(?D, ?L1), type(?L1, :LegendaryCard),
     contains_card(?D, ?L2), type(?L2, :LegendaryCard),
@@ -122,28 +132,114 @@ meta_deck(?D) :- medium_spell_bait_deck(?D) .
 meta_deck(?D) :- siege_deck(?D) .
 meta_deck(?D) :- counter_push_deck(?D) .
 
-% CQ4: Beatdown AND Free-to-Play
-beatdown_f2p_deck(?D) :-
+% CQ10: F2PBeatdownDeck (Beatdown AND Free-to-Play)
+f2p_beatdown_deck(?D) :-
     beatdown_deck(?D), f2p_friendly_deck(?D) .
 
-% CQ5: Card popularity in expensive decks (avg elixir >= 4.0)
+% CQ9: ExpensiveDeck (avg elixir >= 4.0) & CardInExpensiveDeck & popularity count
 expensive_deck(?D) :-
     deck_avg_elixir(?D, ?Avg), ?Avg >= 4.0 .
+
+card_in_expensive_deck(?C) :-
+    card(?C), appears_in_deck(?C, ?D), expensive_deck(?D) .
 
 card_popularity_in_expensive(?C, #count(?D)) :-
     expensive_deck(?D), contains_card(?D, ?C) .
 
+% CQ5: Which cards in a given deck can target air units?
+deck_air_targeting_card(?D, ?C) :-
+    contains_card(?D, ?C), type(?C, :AirTargetingCard) .
+
+% CQ6: Which cards in a given deck are classified as win conditions?
+deck_win_condition_card(?D, ?C) :-
+    contains_card(?D, ?C), type(?C, :WinConditionCard) .
+
+% CQ7: Which balanced-deck roles are represented in a deck, and which cards fill them?
+balanced_role_filled(?D, "WinCondition",  ?C) :- contains_card(?D, ?C), type(?C, :WinConditionCard) .
+balanced_role_filled(?D, "AirDefence",    ?C) :- contains_card(?D, ?C), type(?C, :AirDefenceCard) .
+balanced_role_filled(?D, "GroundDefence", ?C) :- contains_card(?D, ?C), type(?C, :GroundDefenceCard) .
+balanced_role_filled(?D, "TankAnswer",    ?C) :- contains_card(?D, ?C), type(?C, :TankAnswerCard) .
+balanced_role_filled(?D, "SwarmControl",  ?C) :- contains_card(?D, ?C), type(?C, :SwarmControlCard) .
+balanced_role_filled(?D, "DamagingSpell", ?C) :- contains_card(?D, ?C), type(?C, :DamagingSpellCard) .
+
+% CQ3: If a deck is NOT a beatdown deck, suggest cards to add or remove
+has_beatdown_tank(?D) :-
+    contains_card(?D, ?T), type(?T, :BigTankCard), type(?T, :WinConditionCard) .
+
+has_two_support_troops(?D) :-
+    contains_card(?D, ?S1), type(?S1, :SupportTroop),
+    contains_card(?D, ?S2), type(?S2, :SupportTroop), ?S1 != ?S2 .
+
+has_damaging_spell(?D) :-
+    contains_card(?D, ?Sp), type(?Sp, :DamagingSpellCard) .
+
+% Cards to ADD to satisfy missing beatdown requirements
+suggest_add_for_beatdown(?D, "BigTankWinCondition", ?C) :-
+    deck(?D), ~beatdown_deck(?D), ~has_beatdown_tank(?D),
+    card(?C), type(?C, :BigTankCard), type(?C, :WinConditionCard),
+    ~contains_card(?D, ?C) .
+
+suggest_add_for_beatdown(?D, "SupportTroop", ?C) :-
+    deck(?D), ~beatdown_deck(?D), ~has_two_support_troops(?D),
+    card(?C), type(?C, :SupportTroop),
+    ~contains_card(?D, ?C) .
+
+suggest_add_for_beatdown(?D, "DamagingSpell", ?C) :-
+    deck(?D), ~beatdown_deck(?D), ~has_damaging_spell(?D),
+    card(?C), type(?C, :DamagingSpellCard),
+    ~contains_card(?D, ?C) .
+
+% Cards to REMOVE (cards in the deck not contributing to beatdown roles)
+beatdown_relevant_card(?C) :- type(?C, :BigTankCard), type(?C, :WinConditionCard) .
+beatdown_relevant_card(?C) :- type(?C, :SupportTroop) .
+beatdown_relevant_card(?C) :- type(?C, :DamagingSpellCard) .
+
+suggest_remove_for_beatdown(?D, ?C) :-
+    deck(?D), ~beatdown_deck(?D),
+    contains_card(?D, ?C), ~beatdown_relevant_card(?C) .
+
+% CQ4: Partial deck (Musketeer, Arrows, HogRider, Cannon, Skeletons) -> missing balanced roles
+partial_deck_card("PartialDeckCQ4", :Musketeer) .
+partial_deck_card("PartialDeckCQ4", :Arrows) .
+partial_deck_card("PartialDeckCQ4", :HogRider) .
+partial_deck_card("PartialDeckCQ4", :Cannon) .
+partial_deck_card("PartialDeckCQ4", :Skeletons) .
+
+partial_has_role(?P, "WinCondition")  :- partial_deck_card(?P, ?C), type(?C, :WinConditionCard) .
+partial_has_role(?P, "AirDefence")    :- partial_deck_card(?P, ?C), type(?C, :AirDefenceCard) .
+partial_has_role(?P, "GroundDefence") :- partial_deck_card(?P, ?C), type(?C, :GroundDefenceCard) .
+partial_has_role(?P, "TankAnswer")    :- partial_deck_card(?P, ?C), type(?C, :TankAnswerCard) .
+partial_has_role(?P, "SwarmControl")  :- partial_deck_card(?P, ?C), type(?C, :SwarmControlCard) .
+partial_has_role(?P, "DamagingSpell") :- partial_deck_card(?P, ?C), type(?C, :DamagingSpellCard) .
+
+% Suggest cards to add for any missing balanced role
+suggest_add_for_balanced(?P, "WinCondition",  ?C) :- partial_deck_card(?P, ?X), ~partial_has_role(?P, "WinCondition"),  card(?C), type(?C, :WinConditionCard),  ~partial_deck_card(?P, ?C) .
+suggest_add_for_balanced(?P, "AirDefence",    ?C) :- partial_deck_card(?P, ?X), ~partial_has_role(?P, "AirDefence"),    card(?C), type(?C, :AirDefenceCard),    ~partial_deck_card(?P, ?C) .
+suggest_add_for_balanced(?P, "GroundDefence", ?C) :- partial_deck_card(?P, ?X), ~partial_has_role(?P, "GroundDefence"), card(?C), type(?C, :GroundDefenceCard), ~partial_deck_card(?P, ?C) .
+suggest_add_for_balanced(?P, "TankAnswer",    ?C) :- partial_deck_card(?P, ?X), ~partial_has_role(?P, "TankAnswer"),    card(?C), type(?C, :TankAnswerCard),    ~partial_deck_card(?P, ?C) .
+suggest_add_for_balanced(?P, "SwarmControl",  ?C) :- partial_deck_card(?P, ?X), ~partial_has_role(?P, "SwarmControl"),  card(?C), type(?C, :SwarmControlCard),  ~partial_deck_card(?P, ?C) .
+suggest_add_for_balanced(?P, "DamagingSpell", ?C) :- partial_deck_card(?P, ?X), ~partial_has_role(?P, "DamagingSpell"), card(?C), type(?C, :DamagingSpellCard), ~partial_deck_card(?P, ?C) .
+
 % OUTPUTS
-@output deck_avg_elixir .
-@output deck_with_air_coverage .
 @output balanced_deck .
-@output f2p_friendly_deck .
-@output cycle_deck .
 @output beatdown_deck .
-@output small_spell_bait_deck .
-@output medium_spell_bait_deck .
-@output siege_deck .
-@output counter_push_deck .
-@output meta_deck .
-@output beatdown_f2p_deck .
+@output suggest_add_for_beatdown .
+@output suggest_remove_for_beatdown .
+@output suggest_add_for_balanced .
+@output deck_air_targeting_card .
+@output deck_win_condition_card .
+@output balanced_role_filled .
+@output f2p_friendly_deck .
 @output card_popularity_in_expensive .
+@output f2p_beatdown_deck .
+
+% @output legendary_free_deck .
+% @output deck_with_air_coverage .
+% @output cycle_deck .
+% @output small_spell_bait_deck .
+% @output medium_spell_bait_deck .
+% @output siege_deck .
+% @output counter_push_deck .
+% @output meta_deck .
+% @output expensive_deck .
+% @output card_in_expensive_deck .
