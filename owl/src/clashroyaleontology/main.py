@@ -4,7 +4,7 @@ from time import perf_counter
 from .schema import Card, Deck
 from . import data
 from .base import onto
-
+from .CQs import competency_questions
 
 def main() -> None:
     root_dir = Path(__file__).resolve().parents[2]
@@ -69,6 +69,8 @@ def main() -> None:
         for cls in Deck.descendants():
             if cls != Nothing and deck in cls.instances():
                 print(f" - {cls.name}")
+                
+    competency_questions()
 
     ontology_path = root_dir / "clash.owl"
     onto.save(file=str(ontology_path), format="rdfxml")
